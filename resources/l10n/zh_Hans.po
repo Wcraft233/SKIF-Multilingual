@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-17 19:09+0100\n"
-"PO-Revision-Date: 2026-12-19 09:30+0800\n"
+"POT-Creation-Date: 2026-12-18 19:39+0100\n"
+"PO-Revision-Date: 2026-12-19 21:32+0000\n"
 "Last-Translator: Wcraft233\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh-Hans\n"
@@ -17,59 +17,58 @@ msgstr ""
 "X-Font: SourceHanSansCN-Regular.otf\n"
 "X-Generator: SKIF-Multilingual\n"
 
-
-#: src/SKIF.cpp:1528
-#: src/SKIF.cpp:1696
+#: src/SKIF.cpp:1628
+#: src/SKIF.cpp:1796
 #: src/tabs/settings.cpp:42
 msgid "Start Service"
 msgstr "启动服务"
 
-#: src/SKIF.cpp:1529
-#: src/SKIF.cpp:1715
+#: src/SKIF.cpp:1629
+#: src/SKIF.cpp:1815
 msgid "Start Service (manual stop)"
 msgstr "启动服务（手动停止）"
 
-#: src/SKIF.cpp:1530
-#: src/SKIF.cpp:1733
+#: src/SKIF.cpp:1630
+#: src/SKIF.cpp:1833
 msgid "Stop Service"
 msgstr "停止服务"
 
-#: src/SKIF.cpp:1532
+#: src/SKIF.cpp:1632
 #: src/tabs/settings.cpp:794
 msgid "Check for updates"
 msgstr "检查更新"
 
-#: src/SKIF.cpp:1537
-#: src/SKIF.cpp:1799
+#: src/SKIF.cpp:1637
+#: src/SKIF.cpp:1899
 msgid "Exit"
 msgstr "退出"
 
-#: src/SKIF.cpp:1694
+#: src/SKIF.cpp:1794
 msgid ""
 "Starts the injection service and\n"
 "stops it after injection."
 msgstr "启动注入服务并在注入后\n停止它。"
 
-#: src/SKIF.cpp:1713
+#: src/SKIF.cpp:1813
 msgid ""
 "Starts the injection service but\n"
 "does not stop it after injection."
 msgstr "启动注入服务，但\n在注入后不会停止它。"
 
-#: src/SKIF.cpp:1732
+#: src/SKIF.cpp:1832
 msgid "Stops the injection service"
 msgstr "停止注入服务"
 
-#: src/SKIF.cpp:1764
+#: src/SKIF.cpp:1864
 msgid "Checks for any available updates"
 msgstr "检查是否有任何可用的更新"
 
-#: src/SKIF.cpp:1765
+#: src/SKIF.cpp:1865
 msgid "Check for Updates"
 msgstr "检查更新"
 
 #. TRANSLATORS: Controlled Folder Access is a feature of Windows (use the name Windows uses in your language)
-#: src/SKIF.cpp:2426
+#: src/SKIF.cpp:2538
 msgid ""
 "Controlled Folder Access is enabled in Windows and may prevent Special K and even some games from working properly. It is recommended to either disable the feature or add exclusions for games where Special K is used as well as SKIF (this application).\n"
 "\n"
@@ -78,148 +77,161 @@ msgid ""
 "Microsoft's support page with more information will open when you select any of the options below."
 msgstr "Windows 中启用了“受控文件夹访问”，可能会阻止 Special K 甚至某些游戏正常运行。建议禁用该功能，或为使用 Special K 的游戏以及 SKIF（此应用）添加排除项。\n\n您是否希望在以后的所有启动中禁用此警告？\n\n选择以下任一选项后，将打开包含更多信息的 Microsoft 支持页面。"
 
-#: src/SKIF.cpp:2432
+#: src/SKIF.cpp:2544
 msgid "Warning about Controlled Folder Access"
 msgstr "有关受控文件夹访问的警告"
 
-#: src/SKIF.cpp:3623
+#: src/SKIF.cpp:3546
+#: src/SKIF.cpp:4342
+msgid "Special K Plug-In"
+msgstr ""
+
+#: src/SKIF.cpp:3808
 msgctxt "tab"
 msgid "Library"
 msgstr "游戏库"
 
-#: src/SKIF.cpp:3624
+#: src/SKIF.cpp:3809
 msgctxt "tab"
 msgid "Hardware"
 msgstr "硬件"
 
-#: src/SKIF.cpp:3625
+#: src/SKIF.cpp:3810
 msgctxt "tab"
 msgid "Monitor"
 msgstr "监控"
 
-#: src/SKIF.cpp:3626
+#: src/SKIF.cpp:3811
 msgctxt "tab"
 msgid "Settings"
 msgstr "设置"
 
-#: src/SKIF.cpp:3627
+#: src/SKIF.cpp:3812
 msgctxt "tab"
 msgid "About"
 msgstr "关于"
 
-#: src/SKIF.cpp:3883
+#: src/SKIF.cpp:4068
 #: src/utility/injection.cpp:959
 msgid "Starting..."
 msgstr "正在启动..."
 
-#: src/SKIF.cpp:3884
+#: src/SKIF.cpp:4069
 #: src/utility/injection.cpp:958
 msgid "Stopping..."
 msgstr "正在停止..."
 
-#: src/SKIF.cpp:3885
+#: src/SKIF.cpp:4070
 #: src/utility/injection.cpp:884
 #: src/utility/injection.cpp:1386
 msgid "Waiting for game..."
 msgstr "等待游戏..."
 
-#: src/SKIF.cpp:3886
+#: src/SKIF.cpp:4071
 #: src/utility/injection.cpp:896
 #: src/utility/injection.cpp:1387
 msgid "Running"
 msgstr "运行中"
 
-#: src/SKIF.cpp:3887
+#: src/SKIF.cpp:4072
 #: src/utility/injection.cpp:899
 msgid "Stopped"
 msgstr "已停止"
 
-#: src/SKIF.cpp:3889
+#: src/SKIF.cpp:4074
 #: src/utility/injection.cpp:1401
 msgid "Click to stop the service"
 msgstr "点击停止服务"
 
-#: src/SKIF.cpp:3890
+#: src/SKIF.cpp:4075
 #: src/utility/injection.cpp:1402
 msgid "Click to start the service"
 msgstr "点击启动服务"
 
-#: src/SKIF.cpp:3907
+#: src/SKIF.cpp:4092
 #: src/stores/SKIF/custom_library.cpp:310
 #: src/stores/SKIF/custom_library.cpp:379
 #: src/stores/SKIF/custom_library.cpp:517
 msgid "Add Game"
 msgstr "添加游戏"
 
-#: src/SKIF.cpp:3920
+#: src/SKIF.cpp:4105
 msgid "Local Manager"
 msgstr "本地管理器"
 
-#: src/SKIF.cpp:4066
-#: src/SKIF.cpp:4196
+#: src/SKIF.cpp:4251
+#: src/SKIF.cpp:4422
 msgid "Toggle horizontal mode"
 msgstr "切换水平模式"
 
-#: src/SKIF.cpp:4074
-#: src/SKIF.cpp:4204
+#: src/SKIF.cpp:4270
+msgid "Hide the details"
+msgstr ""
+
+#: src/SKIF.cpp:4270
+msgid "Show the details"
+msgstr ""
+
+#: src/SKIF.cpp:4278
+#: src/SKIF.cpp:4431
 msgid "Toggle mini mode"
 msgstr "切换迷你模式"
 
-#: src/SKIF.cpp:4116
+#: src/SKIF.cpp:4323
 msgid "This app will close to the notification area."
 msgstr "此应用将关闭到通知区域。"
 
-#: src/SKIF.cpp:4118
+#: src/SKIF.cpp:4325
 #: src/utility/injection.cpp:1007
 msgid "Service continues running after this app is closed."
 msgstr "此应用程序关闭后服务继续运行。"
 
-#: src/SKIF.cpp:4183
+#: src/SKIF.cpp:4409
 msgid "Restore"
 msgstr "恢复"
 
-#: src/SKIF.cpp:4187
+#: src/SKIF.cpp:4413
 msgid "Maximize"
 msgstr "最大化"
 
-#: src/SKIF.cpp:4191
+#: src/SKIF.cpp:4417
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/SKIF.cpp:4209
+#: src/SKIF.cpp:4436
 #: src/tabs/ini_editor.cpp:534
 #: src/tabs/library/library_properties.cpp:2289
 #: src/tabs/library/library_properties.cpp:2376
 #: src/tabs/local.cpp:855
-#: src/utility/updater.cpp:1571
-#: src/utility/updater.cpp:1577
+#: src/utility/updater.cpp:1560
+#: src/utility/updater.cpp:1566
 msgid "Close"
 msgstr "关闭"
 
-#: src/SKIF.cpp:5886
+#: src/SKIF.cpp:6127
 msgid "Blink and you'll miss it ;)"
 msgstr "眨眼你就会错过它；）"
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5888
+#: src/SKIF.cpp:6129
 msgid "An update is being installed..."
 msgstr "正在安装更新..."
 
-#: src/SKIF.cpp:5916
+#: src/SKIF.cpp:6157
 msgid "Open the app to continue."
 msgstr "打开应用程序以继续。"
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5918
+#: src/SKIF.cpp:6159
 msgid "An update to Special K is available!"
 msgstr "Special K 有可用更新！"
 
-#: src/SKIF.cpp:5930
+#: src/SKIF.cpp:6171
 msgid "The update will be retried later."
 msgstr "稍后将重试更新。"
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5932
+#: src/SKIF.cpp:6173
 msgid "Update failed :("
 msgstr "更新失败:("
 
@@ -262,8 +274,10 @@ msgstr "更改..."
 #: src/tabs/monitor.cpp:2088
 #: src/tabs/monitor.cpp:2121
 #: src/utility/skif_imgui.cpp:1880
-#: src/utility/updater.cpp:1744
-#: src/utility/updater.cpp:1803
+#: src/utility/skplugin.cpp:248
+#: src/utility/skplugin.cpp:257
+#: src/utility/updater.cpp:1733
+#: src/utility/updater.cpp:1792
 msgid "Cancel"
 msgstr "取消"
 
@@ -516,12 +530,12 @@ msgid "View release notes..."
 msgstr "查看发行说明..."
 
 #: src/tabs/common_ui.cpp:99
-#: src/utility/updater.cpp:1738
+#: src/utility/updater.cpp:1727
 msgid "Rollback"
 msgstr "回滚"
 
 #: src/tabs/common_ui.cpp:100
-#: src/utility/updater.cpp:1737
+#: src/utility/updater.cpp:1726
 msgid "Update"
 msgstr "更新"
 
@@ -1229,72 +1243,72 @@ msgstr "封面尺寸：{0}"
 msgid "Show icons"
 msgstr "显示图标"
 
-#: src/tabs/library.cpp:1210
+#: src/tabs/library.cpp:1228
 msgid "Cover changed"
 msgstr "封面已更改"
 
-#: src/tabs/library.cpp:1212
+#: src/tabs/library.cpp:1230
 msgid "Could not change the cover"
 msgstr "无法更换封面"
 
-#: src/tabs/library.cpp:1861
+#: src/tabs/library.cpp:1879
 #: src/tabs/library/library_details.cpp:426
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/tabs/library.cpp:1877
+#: src/tabs/library.cpp:1895
 msgid "Cover"
 msgstr "封面"
 
-#: src/tabs/library.cpp:1890
+#: src/tabs/library.cpp:1908
 #: src/tabs/library/library_menus.cpp:1791
 #: src/tabs/library/library_menus.cpp:1949
 msgid "Open SteamGridDB"
 msgstr "打开SteamGridDB"
 
-#: src/tabs/library.cpp:2078
+#: src/tabs/library.cpp:2096
 msgid "New 32-bit DLL Installed"
 msgstr "已安装新的 32 位 DLL"
 
-#: src/tabs/library.cpp:2079
+#: src/tabs/library.cpp:2097
 msgid "New 64-bit DLL Installed"
 msgstr "已安装新的 64 位 DLL"
 
-#: src/tabs/library.cpp:2210
-#: src/tabs/library.cpp:2318
+#: src/tabs/library.cpp:2228
+#: src/tabs/library.cpp:2336
 msgid "Missing Files"
 msgstr "缺失文件"
 
-#: src/tabs/library.cpp:2211
-#: src/tabs/library.cpp:2319
+#: src/tabs/library.cpp:2229
+#: src/tabs/library.cpp:2337
 msgid "Unable to extract Special K DLL files from the provided {0} file."
 msgstr "无法从提供的 {0} 文件中提取 Special K DLL 文件。"
 
-#: src/tabs/library.cpp:2357
+#: src/tabs/library.cpp:2375
 msgid "Unsupported Feature"
 msgstr "不支持的功能"
 
-#: src/tabs/library.cpp:2358
+#: src/tabs/library.cpp:2376
 msgid "SKIF cannot perform a drag-n-drop update because Special K {0} or newer is required."
 msgstr "SKIF 无法执行拖放更新，因为需要 Special K {0} 或更高版本。"
 
-#: src/tabs/library.cpp:2369
+#: src/tabs/library.cpp:2387
 msgid "Nothing was changed"
 msgstr "没有任何更改"
 
-#: src/tabs/library.cpp:2370
+#: src/tabs/library.cpp:2388
 msgid "Drop the image on a game to change its cover: on its cover, its tile, or its row in the list."
 msgstr "将图像拖放到游戏上即可更改其封面：其封面、图块或列表中的行。"
 
-#: src/tabs/library.cpp:2387
+#: src/tabs/library.cpp:2405
 msgid "Unsupported file format"
 msgstr "不支持的文件格式"
 
-#: src/tabs/library.cpp:2389
+#: src/tabs/library.cpp:2407
 msgid "Add a game to the library:"
 msgstr "将游戏添加到库中："
 
-#: src/tabs/library.cpp:2395
+#: src/tabs/library.cpp:2413
 msgid "Change the cover of a game (drop the image on it):"
 msgstr "更改游戏的封面（将图像放在上面）："
 
@@ -1346,6 +1360,7 @@ msgid "Install Mod"
 msgstr "安装模组"
 
 #: src/tabs/library/library_details.cpp:384
+#: src/utility/skplugin.cpp:1449
 msgid "Installing..."
 msgstr "正在安装..."
 
@@ -3951,6 +3966,7 @@ msgid ""
 msgstr "添加剪贴板中的任何变量：每行一个 NAME=值，\n 或单行上的Special K 格式 (A=1|B=2)。\n 已列出的变量将获取新值。"
 
 #: src/utility/env_vars.cpp:599
+#: src/utility/skplugin.cpp:1374
 msgid "Copy"
 msgstr "复制"
 
@@ -4209,6 +4225,8 @@ msgstr "最近"
 #: src/utility/skif_imgui.cpp:481
 #: src/utility/skif_imgui.cpp:485
 #: src/utility/skif_imgui.cpp:1891
+#: src/utility/skplugin.cpp:276
+#: src/utility/skplugin.cpp:280
 msgid "OK"
 msgstr "确定"
 
@@ -4294,6 +4312,147 @@ msgstr "呼，好的"
 msgid "Please wait, this will only take a moment ..."
 msgstr "请稍等，这只需要一点时间......"
 
+#: src/utility/skplugin.cpp:201
+msgid "Install %s?"
+msgstr ""
+
+#: src/utility/skplugin.cpp:206
+msgid "Publisher: %s"
+msgstr ""
+
+#: src/utility/skplugin.cpp:206
+msgid "(not given)"
+msgstr ""
+
+#: src/utility/skplugin.cpp:213
+msgid "Signed"
+msgstr ""
+
+#: src/utility/skplugin.cpp:214
+msgid ""
+"Signing key: %s\n"
+"Special K only installs updates signed with the same key."
+msgstr ""
+
+#: src/utility/skplugin.cpp:222
+msgid "Unsigned: nothing ties it to its publisher"
+msgstr ""
+
+#: src/utility/skplugin.cpp:227
+msgid "For:"
+msgstr ""
+
+#: src/utility/skplugin.cpp:240
+msgid "Installs into %s"
+msgstr ""
+
+#: src/utility/skplugin.cpp:247
+#: src/utility/skplugin.cpp:252
+msgid "Install"
+msgstr ""
+
+#: src/utility/skplugin.cpp:770
+msgid "%ws (%ws, local Special K)"
+msgstr ""
+
+#: src/utility/skplugin.cpp:886
+msgid ""
+"%ws could not be copied to\n"
+"%ws"
+msgstr ""
+
+#: src/utility/skplugin.cpp:893
+msgid ""
+"%ws is ready to install.\n"
+"\n"
+"Special K asks whether to install it the next time you start a game it is made for."
+msgstr ""
+
+#: src/utility/skplugin.cpp:940
+msgid "The Special K plug-in file could not be found."
+msgstr ""
+
+#: src/utility/skplugin.cpp:973
+msgid ""
+"This plug-in package cannot be installed.\n"
+"\n"
+"%ws\n"
+"\n"
+"%ws"
+msgstr ""
+
+#: src/utility/skplugin.cpp:974
+msgid "It has no valid plugin.json."
+msgstr ""
+
+#: src/utility/skplugin.cpp:984
+msgid ""
+"%ws was not installed.\n"
+"\n"
+"%ws"
+msgstr ""
+
+#: src/utility/skplugin.cpp:1040
+msgid "every game"
+msgstr ""
+
+#: src/utility/skplugin.cpp:1054
+msgid "SKIF found none of the games %ws is made for in its library."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1079
+msgid ""
+"%ws was not installed.\n"
+"\n"
+"The copy installed in\n"
+"%ws\n"
+"is signed with another key, so this one might not come from the same publisher."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1119
+msgid ""
+"%ws was not installed.\n"
+"\n"
+"%ws\n"
+"\n"
+"If the game is running, close it and open the file again."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1130
+msgid "%ws is installed. It loads the next time you start the game."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1131
+msgid ""
+"%ws is installed for every game.\n"
+"\n"
+"Turn it on for a game in Special K's control panel, under Plug-Ins."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1363
+msgid "Waiting for your answer"
+msgstr ""
+
+#: src/utility/skplugin.cpp:1368
+msgid "Back to the question"
+msgstr ""
+
+#: src/utility/skplugin.cpp:1390
+msgid "Copies the details to the clipboard"
+msgstr ""
+
+#: src/utility/skplugin.cpp:1447
+msgid "Checking the package..."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1448
+msgid "Looking for its games in the library..."
+msgstr ""
+
+#: src/utility/skplugin.cpp:1450
+msgid "Done."
+msgstr ""
+
 #: src/utility/sk_utility.cpp:893
 msgid "Keybinding:"
 msgstr "按键绑定："
@@ -4308,109 +4467,109 @@ msgstr "按 RETURN 确认，按 ESC 取消，按 BACKSPACE 清除，按 DELETE �
 msgid "Press RETURN to confirm, ESC to cancel, DELETE to reset."
 msgstr "按 RETURN 确认，按 ESC 取消，按 DELETE 重置。"
 
-#: src/utility/updater.cpp:846
+#: src/utility/updater.cpp:835
 msgid "This is the version currently installed!"
 msgstr "这是当前安装的版本！"
 
-#: src/utility/updater.cpp:848
+#: src/utility/updater.cpp:837
 msgid "Update available!"
 msgstr "有可用更新！"
 
-#: src/utility/updater.cpp:856
-#: src/utility/updater.cpp:875
-#: src/utility/updater.cpp:915
-#: src/utility/updater.cpp:1078
+#: src/utility/updater.cpp:845
+#: src/utility/updater.cpp:864
+#: src/utility/updater.cpp:904
+#: src/utility/updater.cpp:1067
 msgid "No listed changes."
 msgstr "没有列出的更改。"
 
-#: src/utility/updater.cpp:867
+#: src/utility/updater.cpp:856
 msgid "Newest update available!"
 msgstr "有最新更新可用！"
 
-#: src/utility/updater.cpp:1389
+#: src/utility/updater.cpp:1378
 msgid "Changelog"
 msgstr "变更日志"
 
-#: src/utility/updater.cpp:1394
+#: src/utility/updater.cpp:1383
 msgid "An update was installed automatically"
 msgstr "已自动安装更新"
 
-#: src/utility/updater.cpp:1401
+#: src/utility/updater.cpp:1390
 msgid "Version Available"
 msgstr "可用版本"
 
-#: src/utility/updater.cpp:1401
+#: src/utility/updater.cpp:1390
 msgid "Rollback Available"
 msgstr "可用回滚"
 
-#: src/utility/updater.cpp:1420
+#: src/utility/updater.cpp:1409
 msgid "No historical changes detected..."
 msgstr "未检测到历史变化..."
 
-#: src/utility/updater.cpp:1421
+#: src/utility/updater.cpp:1410
 msgid "No changes detected..."
 msgstr "未检测到任何变化..."
 
-#: src/utility/updater.cpp:1422
+#: src/utility/updater.cpp:1411
 msgid "The update does not contain any release notes..."
 msgstr "该更新不包含任何发行说明..."
 
 #. TRANSLATORS: {0} is "Special K v" followed by a version number
-#: src/utility/updater.cpp:1538
+#: src/utility/updater.cpp:1527
 msgid "You are currently using {0}"
 msgstr "您当前正在使用 {0}"
 
-#: src/utility/updater.cpp:1664
+#: src/utility/updater.cpp:1653
 msgid "This is a different build of the currently installed version."
 msgstr "这是当前已安装版本的另一个构建版本。"
 
-#: src/utility/updater.cpp:1669
+#: src/utility/updater.cpp:1658
 msgid "This version is newer than the currently installed."
 msgstr "此版本比当前安装的版本新。"
 
-#: src/utility/updater.cpp:1674
+#: src/utility/updater.cpp:1663
 msgid "WARNING: You are about to roll back Special K as this version is older than the currently installed!"
 msgstr "警告：您即将回滚 Special K，因为此版本比当前安装的版本旧！"
 
 #. TRANSLATORS: {0} is the name of a version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1682
+#: src/utility/updater.cpp:1671
 msgid "{0} is available for download."
 msgstr "{0} 可供下载。"
 
-#: src/utility/updater.cpp:1683
+#: src/utility/updater.cpp:1672
 msgid "{0} is ready to be installed."
 msgstr "{0} 已准备好安装。"
 
-#: src/utility/updater.cpp:1696
+#: src/utility/updater.cpp:1685
 msgid "A failed download was detected! Click Download below to try again."
 msgstr "检测到下载失败！单击下面的“下载”重试。"
 
-#: src/utility/updater.cpp:1697
+#: src/utility/updater.cpp:1686
 msgid "In case of continued errors, consult SKIF.log for more details."
 msgstr "如果错误持续存在，请查阅 SKIF.log 了解更多详细信息。"
 
-#: src/utility/updater.cpp:1703
+#: src/utility/updater.cpp:1692
 msgid "Target Folder:"
 msgstr "目标文件夹："
 
-#: src/utility/updater.cpp:1715
+#: src/utility/updater.cpp:1704
 msgid "Changes:"
 msgstr "变化："
 
 #. TRANSLATORS: {0} is the name of the installed version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1719
+#: src/utility/updater.cpp:1708
 msgid "Changes from {0}:"
 msgstr "自 {0} 以来的更改："
 
-#: src/utility/updater.cpp:1736
+#: src/utility/updater.cpp:1725
 msgid "Download"
 msgstr "下载"
 
-#: src/utility/updater.cpp:1743
-#: src/utility/updater.cpp:1786
+#: src/utility/updater.cpp:1732
+#: src/utility/updater.cpp:1775
 msgid "Ignore"
 msgstr "忽略"
 
-#: src/utility/updater.cpp:1794
+#: src/utility/updater.cpp:1783
 msgid "SKIF will not prompt about this version again."
 msgstr "SKIF 不会再次提示此版本。"
