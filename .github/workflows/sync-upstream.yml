@@ -1,0 +1,157 @@
+name: Sync upstream
+
+# Keeps the Simplified Chinese branch in sync with SpecialKO/SKIF's master branch.
+# The localization commits are rebased onto upstream/master, zh_Hans.po is refreshed from the new
+# SKIF.pot, and the resulting branch is rebuilt. New UI strings are left untranslated (SKIF falls
+# back to the English text) and listed in the run summary.
+#
+# This workflow is scheduled from the repository's default branch (feature/zh-Hans).
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 'Dispatch the Windows build even when the localization branch did not change'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+env:
+  TARGET_BRANCH: feature/zh-Hans
+  UPSTREAM_REPO: SpecialKO/SKIF
+  UPSTREAM_BRANCH: master
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the localization branch
+        uses: actions/checkout@v7
+        with:
+          ref: feature/zh-Hans
+          fetch-depth: 0
+
+      - name: Configure git and fetch references
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
+          git fetch --no-tags upstream "${UPSTREAM_BRANCH}"
+          git fetch --no-tags origin "${UPSTREAM_BRANCH}" "${TARGET_BRANCH}"
+
+          echo "UPSTREAM_SHA=$(git rev-parse "upstream/${UPSTREAM_BRANCH}")" >> "$GITHUB_ENV"
+          echo "REMOTE_BRANCH_BEFORE=$(git rev-parse "origin/${TARGET_BRANCH}")" >> "$GITHUB_ENV"
+
+      - name: Rebase localization onto upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rebase "upstream/${UPSTREAM_BRANCH}"
+
+      - name: Update zh_Hans.po from the new SKIF.pot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/l10n_update_zh_Hans.py --summary-file "$RUNNER_TEMP/l10n-sync.md"
+
+          if ! git diff --quiet -- resources/l10n/zh_Hans.po; then
+            git add resources/l10n/zh_Hans.po
+            git commit -m "Update zh_Hans.po for upstream SKIF.pot"
+          fi
+
+      - name: SKIF.pot is up to date
+        shell: pwsh
+        run: ./tools/l10n_extract.ps1 -Check
+
+      - name: Translations have no mistakes
+        shell: pwsh
+        run: ./tools/l10n_check.ps1
+
+      - name: version.h follows upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet "upstream/${UPSTREAM_BRANCH}" -- version.h; then
+            git diff "upstream/${UPSTREAM_BRANCH}" -- version.h
+            echo "::error::version.h differs from upstream/${UPSTREAM_BRANCH}"
+            exit 1
+          fi
+
+      - name: Record the SKIF version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(awk '
+            /^#define SKIF_(MAJOR|MINOR|BUILD|REV)[[:space:]]/ {
+              v[$2] = $3
+            }
+            END {
+              printf "%s.%s.%s", v["SKIF_MAJOR"], v["SKIF_MINOR"], v["SKIF_BUILD"]
+              if (v["SKIF_REV"] + 0 > 0)
+                printf ".%s", v["SKIF_REV"]
+            }' version.h)
+          echo "SKIF_VERSION=${version}" >> "$GITHUB_ENV"
+
+      - name: Push the localized branch
+        id: push_feature
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse HEAD)" = "${REMOTE_BRANCH_BEFORE}" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            git log -1 --oneline
+          else
+            git push --force-with-lease="refs/heads/${TARGET_BRANCH}:${REMOTE_BRANCH_BEFORE}" \
+              origin "HEAD:refs/heads/${TARGET_BRANCH}"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Mirror upstream master
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse "origin/${UPSTREAM_BRANCH}")" != "${UPSTREAM_SHA}" ]; then
+            git push origin "${UPSTREAM_SHA}:refs/heads/${UPSTREAM_BRANCH}"
+          fi
+
+      # Pushes made with GITHUB_TOKEN do not start another workflow. Dispatch the Windows build
+      #   explicitly after pushing the rebased branch.
+      - name: Trigger the Windows build
+        if: ${{ steps.push_feature.outputs.changed == 'true' || inputs.force_build }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh workflow run build-windows.yml --ref "${TARGET_BRANCH}"
+
+      - name: Write the run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Upstream sync"
+            echo ""
+            echo "- Upstream ${UPSTREAM_REPO}@${UPSTREAM_BRANCH}: \`${UPSTREAM_SHA}\`"
+            echo "- SKIF version: \`${SKIF_VERSION}\`"
+            echo "- Localization branch: \`${TARGET_BRANCH}\`"
+            echo "- Branch changed: \`${{ steps.push_feature.outputs.changed }}\`"
+            echo ""
+            if [ -f "$RUNNER_TEMP/l10n-sync.md" ]; then
+              cat "$RUNNER_TEMP/l10n-sync.md"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
