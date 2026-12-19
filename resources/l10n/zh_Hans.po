@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-01 20:04+0100\n"
-"PO-Revision-Date: 2026-12-16 22:40+0800\n"
+"POT-Creation-Date: 2026-12-17 19:09+0100\n"
+"PO-Revision-Date: 2026-12-19 09:30+0800\n"
 "Last-Translator: Wcraft233\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh-Hans\n"
@@ -82,144 +82,144 @@ msgstr "Windows 中启用了“受控文件夹访问”，可能会阻止 Specia
 msgid "Warning about Controlled Folder Access"
 msgstr "有关受控文件夹访问的警告"
 
-#: src/SKIF.cpp:3615
+#: src/SKIF.cpp:3623
 msgctxt "tab"
 msgid "Library"
 msgstr "游戏库"
 
-#: src/SKIF.cpp:3616
+#: src/SKIF.cpp:3624
 msgctxt "tab"
 msgid "Hardware"
 msgstr "硬件"
 
-#: src/SKIF.cpp:3617
+#: src/SKIF.cpp:3625
 msgctxt "tab"
 msgid "Monitor"
 msgstr "监控"
 
-#: src/SKIF.cpp:3618
+#: src/SKIF.cpp:3626
 msgctxt "tab"
 msgid "Settings"
 msgstr "设置"
 
-#: src/SKIF.cpp:3619
+#: src/SKIF.cpp:3627
 msgctxt "tab"
 msgid "About"
 msgstr "关于"
 
-#: src/SKIF.cpp:3875
+#: src/SKIF.cpp:3883
 #: src/utility/injection.cpp:959
 msgid "Starting..."
 msgstr "正在启动..."
 
-#: src/SKIF.cpp:3876
+#: src/SKIF.cpp:3884
 #: src/utility/injection.cpp:958
 msgid "Stopping..."
 msgstr "正在停止..."
 
-#: src/SKIF.cpp:3877
+#: src/SKIF.cpp:3885
 #: src/utility/injection.cpp:884
 #: src/utility/injection.cpp:1386
 msgid "Waiting for game..."
 msgstr "等待游戏..."
 
-#: src/SKIF.cpp:3878
+#: src/SKIF.cpp:3886
 #: src/utility/injection.cpp:896
 #: src/utility/injection.cpp:1387
 msgid "Running"
 msgstr "运行中"
 
-#: src/SKIF.cpp:3879
+#: src/SKIF.cpp:3887
 #: src/utility/injection.cpp:899
 msgid "Stopped"
 msgstr "已停止"
 
-#: src/SKIF.cpp:3881
+#: src/SKIF.cpp:3889
 #: src/utility/injection.cpp:1401
 msgid "Click to stop the service"
 msgstr "点击停止服务"
 
-#: src/SKIF.cpp:3882
+#: src/SKIF.cpp:3890
 #: src/utility/injection.cpp:1402
 msgid "Click to start the service"
 msgstr "点击启动服务"
 
-#: src/SKIF.cpp:3899
+#: src/SKIF.cpp:3907
 #: src/stores/SKIF/custom_library.cpp:310
 #: src/stores/SKIF/custom_library.cpp:379
 #: src/stores/SKIF/custom_library.cpp:517
 msgid "Add Game"
 msgstr "添加游戏"
 
-#: src/SKIF.cpp:3912
+#: src/SKIF.cpp:3920
 msgid "Local Manager"
 msgstr "本地管理器"
 
-#: src/SKIF.cpp:4058
-#: src/SKIF.cpp:4188
+#: src/SKIF.cpp:4066
+#: src/SKIF.cpp:4196
 msgid "Toggle horizontal mode"
 msgstr "切换水平模式"
 
-#: src/SKIF.cpp:4066
-#: src/SKIF.cpp:4196
+#: src/SKIF.cpp:4074
+#: src/SKIF.cpp:4204
 msgid "Toggle mini mode"
 msgstr "切换迷你模式"
 
-#: src/SKIF.cpp:4108
+#: src/SKIF.cpp:4116
 msgid "This app will close to the notification area."
 msgstr "此应用将关闭到通知区域。"
 
-#: src/SKIF.cpp:4110
+#: src/SKIF.cpp:4118
 #: src/utility/injection.cpp:1007
 msgid "Service continues running after this app is closed."
 msgstr "此应用程序关闭后服务继续运行。"
 
-#: src/SKIF.cpp:4175
+#: src/SKIF.cpp:4183
 msgid "Restore"
 msgstr "恢复"
 
-#: src/SKIF.cpp:4179
+#: src/SKIF.cpp:4187
 msgid "Maximize"
 msgstr "最大化"
 
-#: src/SKIF.cpp:4183
+#: src/SKIF.cpp:4191
 msgid "Minimize"
 msgstr "最小化"
 
-#: src/SKIF.cpp:4201
+#: src/SKIF.cpp:4209
 #: src/tabs/ini_editor.cpp:534
 #: src/tabs/library/library_properties.cpp:2289
 #: src/tabs/library/library_properties.cpp:2376
 #: src/tabs/local.cpp:855
-#: src/utility/updater.cpp:1405
-#: src/utility/updater.cpp:1411
+#: src/utility/updater.cpp:1571
+#: src/utility/updater.cpp:1577
 msgid "Close"
 msgstr "关闭"
 
-#: src/SKIF.cpp:5867
+#: src/SKIF.cpp:5886
 msgid "Blink and you'll miss it ;)"
 msgstr "眨眼你就会错过它；）"
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5869
+#: src/SKIF.cpp:5888
 msgid "An update is being installed..."
 msgstr "正在安装更新..."
 
-#: src/SKIF.cpp:5895
+#: src/SKIF.cpp:5916
 msgid "Open the app to continue."
 msgstr "打开应用程序以继续。"
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5897
+#: src/SKIF.cpp:5918
 msgid "An update to Special K is available!"
 msgstr "Special K 有可用更新！"
 
-#: src/SKIF.cpp:5909
+#: src/SKIF.cpp:5930
 msgid "The update will be retried later."
 msgstr "稍后将重试更新。"
 
 #. TRANSLATORS: Title of a notification (at most 63 characters)
-#: src/SKIF.cpp:5911
+#: src/SKIF.cpp:5932
 msgid "Update failed :("
 msgstr "更新失败:("
 
@@ -262,8 +262,8 @@ msgstr "更改..."
 #: src/tabs/monitor.cpp:2088
 #: src/tabs/monitor.cpp:2121
 #: src/utility/skif_imgui.cpp:1880
-#: src/utility/updater.cpp:1570
-#: src/utility/updater.cpp:1627
+#: src/utility/updater.cpp:1744
+#: src/utility/updater.cpp:1803
 msgid "Cancel"
 msgstr "取消"
 
@@ -342,33 +342,33 @@ msgid "Select the executable and the working directory of the game."
 msgstr "选择游戏的可执行文件和工作目录。"
 
 #: src/stores/Steam/app_record.cpp:833
-#: src/stores/Steam/steam_library.cpp:2612
+#: src/stores/Steam/steam_library.cpp:2768
 msgid "Conflicting configuration"
 msgstr "配置冲突"
 
 #: src/stores/Steam/app_record.cpp:834
-#: src/stores/Steam/steam_library.cpp:2613
+#: src/stores/Steam/steam_library.cpp:2769
 msgid "Could not launch game due to conflicting launch options in Steam:"
 msgstr "由于 Steam 中的启动选项冲突而无法启动游戏："
 
 #: src/stores/Steam/app_record.cpp:838
-#: src/stores/Steam/steam_library.cpp:2617
+#: src/stores/Steam/steam_library.cpp:2773
 msgid "Please change the launch options in Steam before trying again."
 msgstr "请在重试之前更改 Steam 中的启动选项。"
 
-#: src/stores/Steam/steam_library.cpp:2706
+#: src/stores/Steam/steam_library.cpp:2862
 msgid "Details"
 msgstr "详情"
 
-#: src/stores/Steam/steam_library.cpp:2716
+#: src/stores/Steam/steam_library.cpp:2872
 msgid "A controller must be connected."
 msgstr "必须连接手柄。"
 
-#: src/stores/Steam/steam_library.cpp:2719
+#: src/stores/Steam/steam_library.cpp:2875
 msgid "Game properties"
 msgstr "游戏属性"
 
-#: src/stores/Ubisoft/ubisoft_library.cpp:1766
+#: src/stores/Ubisoft/ubisoft_library.cpp:1800
 msgid ""
 "Ubisoft Connect is still installing this game.\n"
 "It can be played already if Ubisoft Connect allows it (a progressive install), but\n"
@@ -516,12 +516,12 @@ msgid "View release notes..."
 msgstr "查看发行说明..."
 
 #: src/tabs/common_ui.cpp:99
-#: src/utility/updater.cpp:1564
+#: src/utility/updater.cpp:1738
 msgid "Rollback"
 msgstr "回滚"
 
 #: src/tabs/common_ui.cpp:100
-#: src/utility/updater.cpp:1563
+#: src/utility/updater.cpp:1737
 msgid "Update"
 msgstr "更新"
 
@@ -1507,7 +1507,7 @@ msgstr "重命名"
 #: src/tabs/library/library_list.cpp:128
 #: src/tabs/library/library_menus.cpp:797
 #: src/tabs/library/library_menus.cpp:916
-#: src/tabs/library/library_menus.cpp:2305
+#: src/tabs/library/library_menus.cpp:2310
 #: src/tabs/library/library_properties.cpp:929
 #: src/tabs/monitor.cpp:2087
 #: src/tabs/monitor.cpp:2095
@@ -1603,31 +1603,31 @@ msgstr "管理"
 #: src/tabs/library/library_menus.cpp:681
 #: src/tabs/library/library_menus.cpp:1400
 #: src/tabs/library/library_menus.cpp:1477
-#: src/tabs/library/library_menus.cpp:2363
+#: src/tabs/library/library_menus.cpp:2368
 msgid "Favorite"
 msgstr "收藏"
 
 #: src/tabs/library/library_menus.cpp:682
 #: src/tabs/library/library_menus.cpp:1401
 #: src/tabs/library/library_menus.cpp:1478
-#: src/tabs/library/library_menus.cpp:2368
+#: src/tabs/library/library_menus.cpp:2373
 msgid "Unfavorite"
 msgstr "取消收藏"
 
 #: src/tabs/library/library_menus.cpp:702
-#: src/tabs/library/library_menus.cpp:2210
+#: src/tabs/library/library_menus.cpp:2215
 #: src/tabs/library/library_properties.cpp:237
 msgid "Category"
 msgstr "分类"
 
 #: src/tabs/library/library_menus.cpp:711
-#: src/tabs/library/library_menus.cpp:2218
+#: src/tabs/library/library_menus.cpp:2223
 #: src/tabs/library/library_properties.cpp:237
 msgid "Favorited games are always shown under Favorites."
 msgstr "收藏的游戏始终显示在收藏夹下。"
 
 #: src/tabs/library/library_menus.cpp:830
-#: src/tabs/library/library_menus.cpp:2322
+#: src/tabs/library/library_menus.cpp:2327
 #: src/tabs/library/library_properties.cpp:273
 msgid "New category..."
 msgstr "新建分类..."
@@ -1810,33 +1810,33 @@ msgstr "自定义"
 msgid "Hidden games"
 msgstr "隐藏游戏"
 
-#: src/tabs/library/library_menus.cpp:2201
+#: src/tabs/library/library_menus.cpp:2206
 msgid "{0} game selected"
 msgid_plural "{0} games selected"
 msgstr[0] "已选择 {0} 个游戏"
 
-#: src/tabs/library/library_menus.cpp:2252
+#: src/tabs/library/library_menus.cpp:2257
 msgid "Click to remove the selected games from this category."
 msgstr "单击可将所选游戏移出此分类。"
 
-#: src/tabs/library/library_menus.cpp:2254
+#: src/tabs/library/library_menus.cpp:2259
 msgid "Click to add the selected games to this category."
 msgstr "单击可将选定的游戏添加到此分类。"
 
-#: src/tabs/library/library_menus.cpp:2274
+#: src/tabs/library/library_menus.cpp:2279
 msgid "Remove from category"
 msgstr "从分类中移出"
 
-#: src/tabs/library/library_menus.cpp:2291
+#: src/tabs/library/library_menus.cpp:2296
 msgid "{0} selected game will be removed from the category it is in, and shown under Games again:"
 msgid_plural "{0} selected games will be removed from the categories they are in, and shown under Games again:"
 msgstr[0] "{0} 个所选游戏将从其所在分类移出，并重新显示在“游戏”下："
 
-#: src/tabs/library/library_menus.cpp:2301
+#: src/tabs/library/library_menus.cpp:2306
 msgid "Favorited games stay under Favorites."
 msgstr "收藏的游戏会保留在“收藏夹”下。"
 
-#: src/tabs/library/library_menus.cpp:2382
+#: src/tabs/library/library_menus.cpp:2387
 msgid "Clear selection"
 msgstr "清除选择"
 
@@ -4308,105 +4308,109 @@ msgstr "按 RETURN 确认，按 ESC 取消，按 BACKSPACE 清除，按 DELETE �
 msgid "Press RETURN to confirm, ESC to cancel, DELETE to reset."
 msgstr "按 RETURN 确认，按 ESC 取消，按 DELETE 重置。"
 
-#: src/utility/updater.cpp:685
+#: src/utility/updater.cpp:846
 msgid "This is the version currently installed!"
 msgstr "这是当前安装的版本！"
 
-#: src/utility/updater.cpp:687
+#: src/utility/updater.cpp:848
 msgid "Update available!"
 msgstr "有可用更新！"
 
-#: src/utility/updater.cpp:695
-#: src/utility/updater.cpp:714
-#: src/utility/updater.cpp:752
-#: src/utility/updater.cpp:913
+#: src/utility/updater.cpp:856
+#: src/utility/updater.cpp:875
+#: src/utility/updater.cpp:915
+#: src/utility/updater.cpp:1078
 msgid "No listed changes."
 msgstr "没有列出的更改。"
 
-#: src/utility/updater.cpp:706
+#: src/utility/updater.cpp:867
 msgid "Newest update available!"
 msgstr "有最新更新可用！"
 
-#: src/utility/updater.cpp:1224
+#: src/utility/updater.cpp:1389
 msgid "Changelog"
 msgstr "变更日志"
 
-#: src/utility/updater.cpp:1229
+#: src/utility/updater.cpp:1394
 msgid "An update was installed automatically"
 msgstr "已自动安装更新"
 
-#: src/utility/updater.cpp:1235
+#: src/utility/updater.cpp:1401
 msgid "Version Available"
 msgstr "可用版本"
 
-#: src/utility/updater.cpp:1235
+#: src/utility/updater.cpp:1401
 msgid "Rollback Available"
 msgstr "可用回滚"
 
-#: src/utility/updater.cpp:1254
+#: src/utility/updater.cpp:1420
 msgid "No historical changes detected..."
 msgstr "未检测到历史变化..."
 
-#: src/utility/updater.cpp:1255
+#: src/utility/updater.cpp:1421
 msgid "No changes detected..."
 msgstr "未检测到任何变化..."
 
-#: src/utility/updater.cpp:1256
+#: src/utility/updater.cpp:1422
 msgid "The update does not contain any release notes..."
 msgstr "该更新不包含任何发行说明..."
 
 #. TRANSLATORS: {0} is "Special K v" followed by a version number
-#: src/utility/updater.cpp:1372
+#: src/utility/updater.cpp:1538
 msgid "You are currently using {0}"
 msgstr "您当前正在使用 {0}"
 
-#: src/utility/updater.cpp:1495
+#: src/utility/updater.cpp:1664
+msgid "This is a different build of the currently installed version."
+msgstr "这是当前已安装版本的另一个构建版本。"
+
+#: src/utility/updater.cpp:1669
 msgid "This version is newer than the currently installed."
 msgstr "此版本比当前安装的版本新。"
 
-#: src/utility/updater.cpp:1500
+#: src/utility/updater.cpp:1674
 msgid "WARNING: You are about to roll back Special K as this version is older than the currently installed!"
 msgstr "警告：您即将回滚 Special K，因为此版本比当前安装的版本旧！"
 
 #. TRANSLATORS: {0} is the name of a version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1508
+#: src/utility/updater.cpp:1682
 msgid "{0} is available for download."
 msgstr "{0} 可供下载。"
 
-#: src/utility/updater.cpp:1509
+#: src/utility/updater.cpp:1683
 msgid "{0} is ready to be installed."
 msgstr "{0} 已准备好安装。"
 
-#: src/utility/updater.cpp:1522
+#: src/utility/updater.cpp:1696
 msgid "A failed download was detected! Click Download below to try again."
 msgstr "检测到下载失败！单击下面的“下载”重试。"
 
-#: src/utility/updater.cpp:1523
+#: src/utility/updater.cpp:1697
 msgid "In case of continued errors, consult SKIF.log for more details."
 msgstr "如果错误持续存在，请查阅 SKIF.log 了解更多详细信息。"
 
-#: src/utility/updater.cpp:1529
+#: src/utility/updater.cpp:1703
 msgid "Target Folder:"
 msgstr "目标文件夹："
 
-#: src/utility/updater.cpp:1541
+#: src/utility/updater.cpp:1715
 msgid "Changes:"
 msgstr "变化："
 
 #. TRANSLATORS: {0} is the name of the installed version of Special K (e.g. "Special K v 26.10.6")
-#: src/utility/updater.cpp:1545
+#: src/utility/updater.cpp:1719
 msgid "Changes from {0}:"
 msgstr "自 {0} 以来的更改："
 
-#: src/utility/updater.cpp:1562
+#: src/utility/updater.cpp:1736
 msgid "Download"
 msgstr "下载"
 
-#: src/utility/updater.cpp:1569
-#: src/utility/updater.cpp:1610
+#: src/utility/updater.cpp:1743
+#: src/utility/updater.cpp:1786
 msgid "Ignore"
 msgstr "忽略"
 
-#: src/utility/updater.cpp:1618
+#: src/utility/updater.cpp:1794
 msgid "SKIF will not prompt about this version again."
 msgstr "SKIF 不会再次提示此版本。"
