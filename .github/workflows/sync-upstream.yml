@@ -137,7 +137,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh workflow run build-windows.yml --ref "${TARGET_BRANCH}"
+          gh workflow run build-windows.yml --repo "${GITHUB_REPOSITORY}" --ref "${TARGET_BRANCH}"
 
       - name: Write the run summary
         if: always()
