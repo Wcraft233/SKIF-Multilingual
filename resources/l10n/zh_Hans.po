@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-18 19:39+0100\n"
-"PO-Revision-Date: 2026-12-19 21:32+0000\n"
+"POT-Creation-Date: 2026-12-28 00:29-0500\n"
+"PO-Revision-Date: 2026-12-28 07:06+0000\n"
 "Last-Translator: Wcraft233\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh-Hans\n"
@@ -269,10 +269,10 @@ msgstr "更改..."
 #: src/tabs/library/library_popups.cpp:503
 #: src/tabs/local.cpp:1213
 #: src/tabs/local.cpp:1238
-#: src/tabs/monitor.cpp:1983
-#: src/tabs/monitor.cpp:2001
-#: src/tabs/monitor.cpp:2088
-#: src/tabs/monitor.cpp:2121
+#: src/tabs/monitor.cpp:2130
+#: src/tabs/monitor.cpp:2148
+#: src/tabs/monitor.cpp:2235
+#: src/tabs/monitor.cpp:2268
 #: src/utility/skif_imgui.cpp:1880
 #: src/utility/skplugin.cpp:248
 #: src/utility/skplugin.cpp:257
@@ -517,7 +517,7 @@ msgid "Licenses"
 msgstr "许可证"
 
 #: src/tabs/about.cpp:448
-#: src/tabs/monitor.cpp:919
+#: src/tabs/monitor.cpp:1034
 msgid "Components:"
 msgstr "组件："
 
@@ -797,15 +797,15 @@ msgstr "授予“性能日志用户”权限？"
 #: src/tabs/hardware.cpp:981
 #: src/tabs/library/library_popups.cpp:350
 #: src/tabs/library/library_popups.cpp:360
-#: src/tabs/monitor.cpp:1706
-#: src/tabs/monitor.cpp:1899
+#: src/tabs/monitor.cpp:1839
+#: src/tabs/monitor.cpp:2032
 #: src/utility/skif_imgui.cpp:1882
 msgid "Yes"
 msgstr "是的"
 
 #: src/tabs/hardware.cpp:983
-#: src/tabs/monitor.cpp:1706
-#: src/tabs/monitor.cpp:1899
+#: src/tabs/monitor.cpp:1839
+#: src/tabs/monitor.cpp:2032
 #: src/tabs/settings.cpp:1747
 #: src/utility/skif_imgui.cpp:1883
 msgid "No"
@@ -1105,6 +1105,7 @@ msgstr "尝试检索文件路径时出现未知错误！"
 #: src/tabs/ini_editor.cpp:179
 #: src/tabs/ini_editor.cpp:206
 #: src/tabs/ini_editor.cpp:350
+#: src/tabs/monitor.cpp:2104
 msgid "Error"
 msgstr "错误"
 
@@ -1399,7 +1400,7 @@ msgstr "警告：检测到反作弊 ({0})；不建议注入！"
 #: src/tabs/library/library_menus.cpp:638
 #: src/tabs/library/library_menus.cpp:1332
 #: src/tabs/library/library_menus.cpp:1460
-#: src/tabs/monitor.cpp:1623
+#: src/tabs/monitor.cpp:1738
 msgid "Browse"
 msgstr "浏览"
 
@@ -1524,8 +1525,8 @@ msgstr "重命名"
 #: src/tabs/library/library_menus.cpp:916
 #: src/tabs/library/library_menus.cpp:2310
 #: src/tabs/library/library_properties.cpp:929
-#: src/tabs/monitor.cpp:2087
-#: src/tabs/monitor.cpp:2095
+#: src/tabs/monitor.cpp:2234
+#: src/tabs/monitor.cpp:2242
 msgid "Remove"
 msgstr "删除"
 
@@ -1708,7 +1709,7 @@ msgstr "停止服务"
 
 #: src/tabs/library/library_menus.cpp:1334
 #: src/tabs/library/library_menus.cpp:1430
-#: src/tabs/monitor.cpp:886
+#: src/tabs/monitor.cpp:1001
 msgid "Install folder"
 msgstr "安装文件夹"
 
@@ -1732,7 +1733,7 @@ msgstr "清除"
 
 #: src/tabs/library/library_menus.cpp:1559
 #: src/tabs/library/library_menus.cpp:1890
-#: src/tabs/monitor.cpp:1568
+#: src/tabs/monitor.cpp:1683
 #: src/tabs/settings.cpp:2614
 #: src/utility/ini_presets.cpp:302
 msgid "Reset"
@@ -1915,7 +1916,7 @@ msgstr "这将影响所有使用该分类的游戏。"
 #. TRANSLATORS: {0} is the name of a game
 #. TRANSLATORS: {0} is the file name of a process
 #: src/tabs/library/library_popups.cpp:457
-#: src/tabs/monitor.cpp:1973
+#: src/tabs/monitor.cpp:2120
 msgid "Do you want to end {0}?"
 msgstr "您想结束 {0} 吗？"
 
@@ -1925,13 +1926,13 @@ msgstr "任何未保存的游戏数据都可能会丢失。"
 
 #: src/tabs/library/library_popups.cpp:462
 #: src/tabs/library/library_popups.cpp:486
-#: src/tabs/monitor.cpp:1982
-#: src/tabs/monitor.cpp:1987
+#: src/tabs/monitor.cpp:2129
+#: src/tabs/monitor.cpp:2134
 msgid "End Process"
 msgstr "结束进程"
 
 #: src/tabs/library/library_popups.cpp:470
-#: src/tabs/monitor.cpp:1968
+#: src/tabs/monitor.cpp:2115
 msgid "Task Manager"
 msgstr "任务管理器"
 
@@ -2704,242 +2705,250 @@ msgid "Some leftover files may still be present in the game folder."
 msgstr "一些剩余的文件可能仍然存在于游戏文件夹中。"
 
 #. TRANSLATORS: {0} is a circle icon
-#: src/tabs/monitor.cpp:727
+#: src/tabs/monitor.cpp:842
 msgid "Use the below list to identify injected processes using the {0} status indicator to the left. Note that while a lot of processes might have Special K injected in them, only those that are whitelisted and use a render API will see Special K active. Remaining processes have it inert and can be ignored."
 msgstr "使用下面的列表通过左侧的 {0} 状态指示器来识别注入的进程。请注意，虽然许多进程可能注入了 Special K，但只有那些列入白名单并使用渲染 API 的进程才会看到 Special K 处于激活状态。其余进程处于未激活状态，可以忽略。"
 
-#: src/tabs/monitor.cpp:736
+#: src/tabs/monitor.cpp:851
 msgid "Show misc processes"
 msgstr "显示杂项进程"
 
 #. TRANSLATORS: {0} is a circle icon
-#: src/tabs/monitor.cpp:740
+#: src/tabs/monitor.cpp:855
 msgid ""
 "If this is enabled the below list will also include uninjected processes.\n"
 "This is indicated by the lack of a {0} icon under the Status column."
 msgstr "如果启用此功能，下面的列表还将包括未注入的进程。\n这通过“状态”列下缺少 {0} 图标来指示。"
 
-#: src/tabs/monitor.cpp:745
+#: src/tabs/monitor.cpp:860
 msgctxt "update speed"
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/tabs/monitor.cpp:746
+#: src/tabs/monitor.cpp:861
 msgctxt "update speed"
 msgid "Slow"
 msgstr "慢"
 
-#: src/tabs/monitor.cpp:747
+#: src/tabs/monitor.cpp:862
 msgctxt "update speed"
 msgid "Normal"
 msgstr "正常"
 
-#: src/tabs/monitor.cpp:748
+#: src/tabs/monitor.cpp:863
 msgctxt "update speed"
 msgid "High"
 msgstr "高"
 
-#: src/tabs/monitor.cpp:759
-#: src/tabs/monitor.cpp:767
+#: src/tabs/monitor.cpp:874
+#: src/tabs/monitor.cpp:882
 msgid "Update speed:"
 msgstr "更新速度："
 
-#: src/tabs/monitor.cpp:818
-#: src/tabs/monitor.cpp:1783
+#: src/tabs/monitor.cpp:933
+#: src/tabs/monitor.cpp:1916
 msgid "Real-time updates are paused."
 msgstr "实时更新已暂停。"
 
-#: src/tabs/monitor.cpp:828
+#: src/tabs/monitor.cpp:943
 msgid "Toggle Service:"
 msgstr "切换服务："
 
-#: src/tabs/monitor.cpp:832
+#: src/tabs/monitor.cpp:947
 msgid "A forced stop of the service may sometime help in case of an issue, even if the service is not currently running."
 msgstr "即使服务当前未运行，强制停止服务有时可能会在出现问题时有所帮助。"
 
-#: src/tabs/monitor.cpp:839
+#: src/tabs/monitor.cpp:954
 msgid "Force start"
 msgstr "强制启动"
 
-#: src/tabs/monitor.cpp:840
+#: src/tabs/monitor.cpp:955
 msgid "Force stop"
 msgstr "强制停止"
 
-#: src/tabs/monitor.cpp:874
+#: src/tabs/monitor.cpp:989
 #: src/utility/injection.cpp:1063
 msgid "Stop automatically"
 msgstr "自动停止"
 
-#: src/tabs/monitor.cpp:880
+#: src/tabs/monitor.cpp:995
 #: src/utility/injection.cpp:1069
 msgid ""
 "This controls whether the configured auto-stop behavior (see Settings tab) should be used when the service is manually started.\n"
 "Note that having this unchecked does not disable the auto-stop behavior if a game is launched without the service already running."
 msgstr "这控制在手动启动服务时是否应使用配置的自动停止行为（请参阅“设置”选项卡）。\n请注意，如果在服务尚未运行的情况下启动游戏，则未选中此选项不会禁用自动停止行为。"
 
-#: src/tabs/monitor.cpp:909
+#: src/tabs/monitor.cpp:1024
 msgid "Status:"
 msgstr "状态："
 
-#: src/tabs/monitor.cpp:1551
+#: src/tabs/monitor.cpp:1666
 msgid "Actions:"
 msgstr "操作："
 
-#: src/tabs/monitor.cpp:1556
+#: src/tabs/monitor.cpp:1671
 msgid "Whitelist"
 msgstr "白名单"
 
-#: src/tabs/monitor.cpp:1562
+#: src/tabs/monitor.cpp:1677
 msgid "Blacklist"
 msgstr "黑名单"
 
-#: src/tabs/monitor.cpp:1580
+#: src/tabs/monitor.cpp:1695
 msgid "Remove the whitelist and blacklist patterns matching this process."
 msgstr "删除与此过程匹配的白名单和黑名单模式。"
 
-#: src/tabs/monitor.cpp:1632
+#: src/tabs/monitor.cpp:1755
+msgid "Write minidump"
+msgstr ""
+
+#: src/tabs/monitor.cpp:1765
 msgid "End task"
 msgstr "结束任务"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1715
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1848
 msgid "Status"
 msgstr "状态"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1723
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1856
 msgid "PID"
 msgstr "PID"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1731
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1864
 msgid "Type"
 msgstr "类型"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1735
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1868
 msgid "Handles"
 msgstr "句柄"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1739
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1872
 msgid "Arch"
 msgstr "架构"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1747
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1880
 msgid "Admin"
 msgstr "管理员"
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1755
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1888
 msgid "Process Name"
 msgstr "进程名称"
 
-#: src/tabs/monitor.cpp:1717
+#: src/tabs/monitor.cpp:1850
 msgid "Injection status"
 msgstr "注入状态"
 
-#: src/tabs/monitor.cpp:1725
+#: src/tabs/monitor.cpp:1858
 msgid "Process ID"
 msgstr "进程号"
 
-#: src/tabs/monitor.cpp:1740
+#: src/tabs/monitor.cpp:1873
 msgid "CPU architecture"
 msgstr "CPU架构"
 
-#: src/tabs/monitor.cpp:1748
+#: src/tabs/monitor.cpp:1881
 msgid "Elevated process"
 msgstr "已提升权限的进程"
 
-#: src/tabs/monitor.cpp:1756
+#: src/tabs/monitor.cpp:1889
 msgid "Process name"
 msgstr "进程名称"
 
-#: src/tabs/monitor.cpp:1781
+#: src/tabs/monitor.cpp:1914
 msgid "Error occurred when trying to locate type index for events!"
 msgstr "尝试查找事件的类型索引时发生错误！"
 
-#: src/tabs/monitor.cpp:1785
+#: src/tabs/monitor.cpp:1918
 msgid "Special K is currently not injected in any process."
 msgstr "目前，Special K 尚未注入任何进程。"
 
-#: src/tabs/monitor.cpp:1821
+#: src/tabs/monitor.cpp:1954
 msgid "Process is blacklisted"
 msgstr "进程被列入黑名单"
 
-#: src/tabs/monitor.cpp:1827
+#: src/tabs/monitor.cpp:1960
 msgid "Process is whitelisted"
 msgstr "进程已列入白名单"
 
-#: src/tabs/monitor.cpp:1840
+#: src/tabs/monitor.cpp:1973
 msgctxt "injection status"
 msgid "Active"
 msgstr "已激活"
 
-#: src/tabs/monitor.cpp:1844
+#: src/tabs/monitor.cpp:1977
 msgctxt "injection status"
 msgid "Local"
 msgstr "本地注入"
 
-#: src/tabs/monitor.cpp:1849
+#: src/tabs/monitor.cpp:1982
 msgctxt "injection status"
 msgid "Inert"
 msgstr "未激活"
 
-#: src/tabs/monitor.cpp:1852
-#: src/tabs/monitor.cpp:1861
+#: src/tabs/monitor.cpp:1985
+#: src/tabs/monitor.cpp:1994
 msgctxt "injection status"
 msgid "Stuck (end the process to eject Special K)"
 msgstr "卡住（结束进程以卸载 Special K）"
 
-#: src/tabs/monitor.cpp:1858
+#: src/tabs/monitor.cpp:1991
 msgctxt "injection status"
 msgid "Inert (potentially stuck)"
 msgstr "未激活（可能卡住）"
 
-#: src/tabs/monitor.cpp:1919
+#: src/tabs/monitor.cpp:2052
 msgid "Injection status cannot be determined due to a lack of permissions."
 msgstr "由于缺乏权限，无法确定注入状态。"
 
-#: src/tabs/monitor.cpp:1975
+#: src/tabs/monitor.cpp:2104
+msgid "Could not write the minidump:"
+msgstr ""
+
+#: src/tabs/monitor.cpp:2122
 msgid "If an open program is associated with this process, it will close and you will lose any unsaved data. If you end a system process, it might result in system instability. Are you sure you want to continue?"
 msgstr "如果打开的程序与此进程关联，它将关闭，并且您将丢失所有未保存的数据。如果结束系统进程，可能会导致系统不稳定。您确定要继续吗？"
 
-#: src/tabs/monitor.cpp:2018
+#: src/tabs/monitor.cpp:2165
 msgid "Reset Whitelist / Blacklist"
 msgstr "重置白名单/黑名单"
 
 #. TRANSLATORS: {0} is the file name of a process
-#: src/tabs/monitor.cpp:2045
+#: src/tabs/monitor.cpp:2192
 msgid "Patterns matching {0}:"
 msgstr "匹配 {0} 的模式："
 
-#: src/tabs/monitor.cpp:2049
+#: src/tabs/monitor.cpp:2196
 msgid "Whitelist:"
 msgstr "白名单："
 
-#: src/tabs/monitor.cpp:2050
+#: src/tabs/monitor.cpp:2197
 msgid "Blacklist:"
 msgstr "黑名单："
 
-#: src/tabs/monitor.cpp:2054
+#: src/tabs/monitor.cpp:2201
 msgid "No whitelist or blacklist patterns of yours match this process."
 msgstr "您的白名单或黑名单模式均不符合此过程。"
 
-#: src/tabs/monitor.cpp:2066
+#: src/tabs/monitor.cpp:2213
 msgid "The process is also whitelisted by the built-in pattern \"{0}\", which cannot be removed."
 msgstr "该进程还被内置模式“{0}”列入白名单，无法删除。"
 
-#: src/tabs/monitor.cpp:2067
+#: src/tabs/monitor.cpp:2214
 msgid "The process is also blacklisted by the built-in pattern \"{0}\", which cannot be removed."
 msgstr "该进程还被内置模式“{0}”列入黑名单，无法删除。"
 
-#: src/tabs/monitor.cpp:2074
+#: src/tabs/monitor.cpp:2221
 msgid "Removing a pattern affects every application it matches, not just this one. Do you want to remove the patterns listed above?"
 msgstr "删除模式会影响它匹配的每个应用程序，而不仅仅是这个应用程序。您想删除上面列出的模式吗？"
 
-#: src/tabs/monitor.cpp:2081
+#: src/tabs/monitor.cpp:2228
 msgid "The changes could not be saved!"
 msgstr "无法保存更改！"
 
