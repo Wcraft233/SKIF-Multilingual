@@ -1865,6 +1865,8 @@ SKIF_UI_Tab_DrawLibrary (void)
   {
     // Whether the currently open game menu was opened upwards (e.g. from the Play button, to not cover the status bar)
     static bool s_GameMenuUpwards = false;
+    // Whether it has the Developer submenu (decided when it is opened, so releasing Shift does not remove it again)
+    static bool s_GameMenuDeveloper = false;
 
     if (s_GameMenuUpwards && ImGui::IsPopupOpen ("###GameContextMenu"))
       ImGui::SetNextWindowPos (GameMenuUpwardsAnchor, ImGuiCond_Always, ImVec2 (0.0f, 1.0f));
@@ -1884,7 +1886,7 @@ SKIF_UI_Tab_DrawLibrary (void)
         else if (pApp->IsSKIV ( ))
           DrawSKIVContextMenu     (pApp);
         else
-          DrawGameContextMenu     (pApp);
+          DrawGameContextMenu     (pApp, s_GameMenuDeveloper);
 
         // The grid view has no cover panel (and its menu): its cover actions are here. Also for Special K, whose
         //   custom cover is shown behind its logo
@@ -1934,6 +1936,7 @@ SKIF_UI_Tab_DrawLibrary (void)
 
       // Latch the direction for as long as this menu stays open; openers that do not ask for it (list, grid) open it downwards
       s_GameMenuUpwards   = GameMenuOpenUpwards;
+      s_GameMenuDeveloper = SKIF_ImGui_ShowDeveloperOptions ( );
       GameMenuOpenUpwards = false;
     }
   }

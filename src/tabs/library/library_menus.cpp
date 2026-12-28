@@ -922,13 +922,11 @@ DrawGameContextMenu_Manage (app_record_s* pApp)
 }
 
 
-// Game context menu: "Developer" submenu, developer mode only (moved verbatim from DrawGameContextMenu)
+// Game context menu: "Developer" submenu, only in developer mode or if Shift was held down when the menu was opened (moved verbatim from DrawGameContextMenu)
 static void
-DrawGameContextMenu_Developer (app_record_s* pApp)
+DrawGameContextMenu_Developer (app_record_s* pApp, bool showDeveloper)
 {
-  static SKIF_RegistrySettings& _registry   = SKIF_RegistrySettings::GetInstance ( );
-
-  if (_registry.bDeveloperMode)
+  if (showDeveloper)
   {
     ImGui::Separator ( );
 
@@ -1204,7 +1202,7 @@ DrawGameContextMenu_Developer (app_record_s* pApp)
 
 
 void
-DrawGameContextMenu (app_record_s* pApp)
+DrawGameContextMenu (app_record_s* pApp, bool showDeveloper)
 {
   static SKIF_InjectionContext& _inject     = SKIF_InjectionContext::GetInstance ( );
 
@@ -1301,8 +1299,8 @@ DrawGameContextMenu (app_record_s* pApp)
     ImGui::EndMenu ( );
   }
 
-  // Developer submenu (developer mode only)
-  DrawGameContextMenu_Developer (pApp);
+  // Developer submenu (developer mode, or opened with Shift held down)
+  DrawGameContextMenu_Developer (pApp, showDeveloper);
 }
 
 void

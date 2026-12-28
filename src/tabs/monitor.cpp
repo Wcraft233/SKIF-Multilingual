@@ -1627,6 +1627,10 @@ SKIF_UI_Tab_DrawMonitor (void)
 
   auto _ProcessMenu = [&](standby_record_s proc) -> void
   {
+    // Whether the open menu has the developer options (decided when it is opened, so releasing Shift does not remove them
+    //   again). Shared by all rows, as only one of their menus can be open at a time
+    static bool showDeveloper = false;
+
     static bool opened = false;
     static bool openedWithAltMethod = false;
 
@@ -1647,6 +1651,7 @@ SKIF_UI_Tab_DrawMonitor (void)
           _NavLongActivate)
     {
       ImGui::OpenPopup ("ProcessMenu");
+      showDeveloper = SKIF_ImGui_ShowDeveloperOptions ( );
 
       if (_GamePadRightClick || _NavLongActivate)
         openedWithAltMethod = true;
@@ -1743,7 +1748,7 @@ SKIF_UI_Tab_DrawMonitor (void)
 
         ImGui::Separator ( );
 
-        if (_registry.bDeveloperMode)
+        if (showDeveloper)
         {
           const std::wstring dump_path =
             std::wstring (_path_cache.specialk_userdata) + LR"(\)" + p.filename ().wstring () + L".dmp";

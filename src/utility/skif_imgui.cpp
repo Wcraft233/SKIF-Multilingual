@@ -571,6 +571,22 @@ SKIF_ImGui_IsAnyInputDown (void)
   return false;
 }
 
+// Whether a menu that is being opened should have the options meant for developers: always in developer mode, else only if
+//   Shift is held down (as the extended context menus of Windows), so users can be pointed to one of them without having to
+//   enable developer mode first. Releasing or pressing Shift later on does not change an open menu, so callers keep the result
+bool
+SKIF_ImGui_ShowDeveloperOptions (void)
+{
+  static SKIF_RegistrySettings& _registry = SKIF_RegistrySettings::GetInstance ( );
+
+  if (_registry.bDeveloperMode)
+    return true;
+
+  // ImGui does not know about a Shift that was pressed before SKIF got the focus (e.g. when the right click is what
+  //   activates the window), so check the key itself as well
+  return (ImGui::GetIO ( ).KeyShift || (GetAsyncKeyState (VK_SHIFT) & 0x8000) != 0);
+}
+
 // The last frame a (blocking) SKIF_ImGui_BeginPopup ( ) was shown in. Atomic, as SKIF_ImGui_IsAnyPopupOpen ( ) is also
 //   called from SKIF_LibRefreshWorker
 static std::atomic <int> s_skifPopupFrame = -2;

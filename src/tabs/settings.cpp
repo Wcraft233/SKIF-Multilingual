@@ -1171,18 +1171,13 @@ SKIF_UI_Tab_DrawSettings (void)
     {
       static SKIF_L10n& _l10n = SKIF_L10n::GetInstance ( );
 
-      // The pseudo-locale (long, accented text for finding untranslated text and clipped layouts) is listed in developer mode
-      const bool showPseudo = _registry.bDeveloperMode || _l10n.GetPreferred ( ) == SKIF_L10n::TagPseudo;
-
       // The list does not change while SKIF runs (and the native names come from Windows), so it is only built once,
       //   along with the language that following Windows results in
       static std::vector <SKIF_L10n::Language> languages;
-      static bool                              languagesPseudo = false;
       static std::string                       windowsName;
-      if (languages.empty ( ) || languagesPseudo != showPseudo)
+      if (languages.empty ( ))
       {
-        languages       = _l10n.GetLanguages (showPseudo);
-        languagesPseudo = showPseudo;
+        languages = _l10n.GetLanguages (true);
 
         const std::string windowsTag = _l10n.ResolveLanguage ("");
         for (auto& lang : languages)
@@ -1220,6 +1215,12 @@ SKIF_UI_Tab_DrawSettings (void)
         std::string selected  = preferred;
         bool        hasChange = false;
 
+        // The pseudo-locale (long, accented text for finding untranslated text and clipped layouts) is listed in developer
+        //   mode, or if Shift was held down when the list was opened
+        static bool showPseudo = false;
+        if (ImGui::IsWindowAppearing ( ))
+          showPseudo = SKIF_ImGui_ShowDeveloperOptions ( ) || preferred == SKIF_L10n::TagPseudo;
+
         if (ImGui::Selectable ((previewFollowWindows + "###SKIF_Language-").c_str ( ), preferred.empty ( )))
         {
           selected  = "";
@@ -1230,6 +1231,9 @@ SKIF_UI_Tab_DrawSettings (void)
 
         for (auto& lang : languages)
         {
+          if (lang.pseudo && ! showPseudo)
+            continue;
+
           bool is_selected = (! preferred.empty ( ) && lang.tag == active);
 
           // Language names are shown in their own language, so they are not translated

@@ -82,6 +82,7 @@ Other games can be added to the library manually as custom games.
 | `Ctrl+3`                  | Switch to the Monitor tab.                              |
 | `Ctrl+4`                  | Switch to the Settings tab.                             |
 | `Ctrl+5`                  | Switch to the About tab.                                |
+| `Shift+Right-click`       | Opens the context menu of a game (Library) or process (Monitor) with its developer options, without enabling Developer mode in Settings. |
 | `Esc`                     | Closes the open popup.                                  |
 
 ### Library

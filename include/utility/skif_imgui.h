@@ -62,6 +62,7 @@ HWND     SKIF_ImGui_GetFocusedWindow      (void); // The SKIF window that has th
 bool     SKIF_ImGui_IsViewportFocused     (const ImGuiViewport* vp = ImGui::GetWindowViewport ( ));
 bool     SKIF_ImGui_IsMouseHovered        (void);
 bool     SKIF_ImGui_IsAnyInputDown        (void);
+bool     SKIF_ImGui_ShowDeveloperOptions  (void); // For a menu that is being opened: developer mode is enabled in Settings, or Shift is held down. Check it once and keep the result until the menu closes
 bool     SKIF_ImGui_IsAnyPopupOpen        (bool includeSKIFPopups = true); // ImGui popups, and SKIF_ImGui_BeginPopup ( ) ones shown this frame or the last (unless excluded)
 void     SKIF_ImGui_SetMouseCursorHand    (void);
 void     SKIF_ImGui_SetHoverTip           (const std::string_view& szText, bool ignoreDisabledTooltips = false, bool allowWhenItemDisabled = false, bool showAboveCursor = false); // showAboveCursor: place the tooltip above the cursor (falls back to below if there is no room)

@@ -48,6 +48,8 @@ constexpr ImGuiKeyChord SKIF_Hotkey_ClosePopup        = ImGuiKey_Escape;        
 constexpr ImGuiKeyChord SKIF_Hotkey_SettingsSave      = ImGuiMod_Ctrl | ImGuiKey_S;                   // settings.cpp: save the whitelist / blacklist
 //   Also Main: typing letters/digits selects the first matching game in the Library (library.cpp: SearchAppsList),
 //              and gamepad L1/R1 switches between the tabs (SKIF.cpp)
+//   Holding Shift while opening the game menu, the process menu (Monitor) or the language list (Settings) adds its developer
+//     options, without developer mode, see SKIF_ImGui_ShowDeveloperOptions ( )
 
 // Window: shared by several windows
 constexpr ImGuiKeyChord SKIF_Hotkey_CloseWindow       = ImGuiMod_Ctrl | ImGuiKey_W;                   // INI editor, Local Manager, Properties, changelog, updater: close the window

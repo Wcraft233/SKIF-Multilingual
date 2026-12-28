@@ -258,7 +258,7 @@ void DrawGameConfigMenu      (app_record_s* pApp, bool openUpwards = false); // 
 void DrawGameBrowseMenuItems (app_record_s* pApp); // The items of the Browse menu (game menu, launch bar of the game details)
 void DrawSKIVBrowseMenuItems (app_record_s* pApp); // The items of the Browse menu of Special K Image Viewer (as above)
 void SKIF_Lib_OpenGameConfig (app_record_s* pApp); // Opens the game's Special K config file in the INI editor (created if missing)
-void DrawGameContextMenu     (app_record_s* pApp);
+void DrawGameContextMenu     (app_record_s* pApp, bool showDeveloper); // showDeveloper: with the Developer submenu, see SKIF_ImGui_ShowDeveloperOptions ( )
 // The command line a launch config runs: the executable and its arguments, with the launch options set in the store
 //   client (Steam) where they apply. Shown in the status bar when hovering Play / Instant play (library_menus.cpp)
 std::string SKIF_Lib_GetLaunchCommand (app_record_s* pApp, app_record_s::launch_config_s* lc);
