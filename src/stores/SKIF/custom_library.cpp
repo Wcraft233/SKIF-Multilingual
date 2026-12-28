@@ -22,7 +22,9 @@ bool SKIF_RemoveCustomAppID (uint32_t appid)
 
   std::wstring SKIFRegistryKey = SK_FormatStringW (LR"(SOFTWARE\Kaldaien\Special K\Games\%i\)", appid);
   std::wstring SKIFCustomPath  = SK_FormatStringW (LR"(%ws\Assets\Custom\%i\)", _path_cache.specialk_userdata, appid);
-  SKIFCustomPath += L"\0\0";
+  // pFrom is a list of paths that ends with an empty one, so it needs a second null after the one of c_str ( ), or whatever
+  //   follows in memory is deleted as well. Must be a character, as nothing is appended of a string that starts with a null
+  SKIFCustomPath += L'\0';
 
   SHFILEOPSTRUCTW fileOps{};
   fileOps.wFunc = FO_DELETE;
