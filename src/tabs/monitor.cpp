@@ -42,6 +42,7 @@
 #include <Windows.h>
 #include <wmsdk.h>
 #include <Tlhelp32.h>
+#include <DbgHelp.h>
 #include <appmodel.h>
 #include <psapi.h>
 
@@ -580,6 +581,120 @@ struct standby_record_s {
   int           sortedBy  = -1;    // Only first item is ever read/written to
   bool          sortedAsc = false; // Only first item is ever read/written to
 };
+
+// Minidump of a process, requested through the process menu. One at a time, as the functions of dbghelp.dll are single threaded
+struct process_dump_s {
+  enum state_e { Idle, Writing, Failed };
+
+  std::atomic <state_e> state    = Idle;    // The members below belong to the worker thread while this is Writing
+  HANDLE                hProcess = nullptr;
+  DWORD                 pid      = 0;
+  DWORD                 error    = ERROR_SUCCESS;
+  std::wstring          path;               // The file to write
+};
+
+static process_dump_s process_dump;
+
+static unsigned __stdcall
+WriteProcessDumpThread (void*)
+{
+  SKIF_Util_SetThreadDescription (GetCurrentThread (), L"SKIF_ProcessDumpWorker");
+
+  process_dump_s& dump    = process_dump;
+  DWORD           error   = ERROR_SUCCESS;
+  HMODULE         hModule = LoadLibraryExW (L"dbghelp.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+
+  auto _MiniDumpWriteDump = (hModule != nullptr)
+    ? reinterpret_cast <decltype (&MiniDumpWriteDump)> (GetProcAddress (hModule, "MiniDumpWriteDump"))
+    : nullptr;
+
+  if (_MiniDumpWriteDump == nullptr)
+    error = GetLastError ( );
+
+  else
+  {
+    HANDLE hFile = CreateFileW (dump.path.c_str ( ), GENERIC_READ | GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+
+    if (hFile == INVALID_HANDLE_VALUE)
+      error = GetLastError ( );
+
+    else
+    {
+      // The same contents as SKIF's own crash dumps (crash_handler.cpp)
+      if (! _MiniDumpWriteDump (dump.hProcess, dump.pid, hFile,
+              static_cast <MINIDUMP_TYPE> (MiniDumpWithThreadInfo | MiniDumpWithUnloadedModules | MiniDumpWithHandleData |
+                                           MiniDumpWithIndirectlyReferencedMemory | MiniDumpIgnoreInaccessibleMemory |
+                                           MiniDumpWithProcessThreadData),
+                nullptr, nullptr, nullptr))
+      {
+        error = GetLastError ( ); // An HRESULT
+
+        if (error == ERROR_SUCCESS)
+          error = ERROR_GEN_FAILURE;
+      }
+
+      CloseHandle (hFile);
+
+      if (error != ERROR_SUCCESS)
+        DeleteFileW (dump.path.c_str ( ));
+    }
+  }
+
+  if (hModule != nullptr)
+    FreeLibrary (hModule);
+
+  CloseHandle (dump.hProcess);
+  dump.hProcess = nullptr;
+  dump.error    = error;
+
+  if (error == ERROR_SUCCESS)
+  {
+    PLOG_INFO << "A minidump of process " << dump.pid << " was written to " << dump.path;
+    SKIF_Util_FileExplorer_SelectFile (dump.path.c_str ( ));
+  }
+
+  dump.state.store ((error == ERROR_SUCCESS) ? process_dump_s::Idle : process_dump_s::Failed);
+
+  // Force a repaint
+  PostMessage (SKIF_ImGui_hWnd, WM_NULL, 0x0, 0x0);
+
+  return 0;
+}
+
+// Main thread only. Failures are reported by SKIF_UI_Tab_DrawMonitor ( )
+static void
+WriteProcessDump (DWORD pid, const std::wstring& path)
+{
+  if (process_dump.state.load ( ) != process_dump_s::Idle)
+    return;
+
+  process_dump.pid      = pid;
+  process_dump.path     = path;
+  process_dump.hProcess = OpenProcess (PROCESS_QUERY_INFORMATION | PROCESS_VM_READ | PROCESS_DUP_HANDLE, FALSE, pid);
+
+  if (process_dump.hProcess == nullptr)
+  {
+    process_dump.error = GetLastError ( );
+    process_dump.state.store (process_dump_s::Failed);
+    return;
+  }
+
+  process_dump.state.store (process_dump_s::Writing);
+
+  HANDLE hWorkerThread = (HANDLE)
+    _beginthreadex (nullptr, 0x0, WriteProcessDumpThread, nullptr, 0x0, nullptr);
+
+  if (hWorkerThread != NULL)
+    CloseHandle (hWorkerThread);
+
+  else
+  {
+    process_dump.error = ERROR_NOT_ENOUGH_MEMORY;
+    CloseHandle (process_dump.hProcess);
+    process_dump.hProcess = nullptr;
+    process_dump.state.store (process_dump_s::Failed);
+  }
+}
 
 void SortProcesses (std::vector <standby_record_s> &processes)
 {
@@ -1627,6 +1742,24 @@ SKIF_UI_Tab_DrawMonitor (void)
         SKIF_ImGui_SetHoverText       (SK_WideCharToUTF8 (p.parent_path().wstring()).c_str());
 
         ImGui::Separator ( );
+
+        if (_registry.bDeveloperMode)
+        {
+          const std::wstring dump_path =
+            std::wstring (_path_cache.specialk_userdata) + LR"(\)" + p.filename ().wstring () + L".dmp";
+
+          const bool dump_busy = (process_dump.state.load ( ) != process_dump_s::Idle);
+
+          SKIF_ImGui_PushDisableState (dump_busy);
+
+          if (ImGui::Selectable (LI_(ICON_FA_BUG, "Write minidump")))
+            WriteProcessDump (proc.pid, dump_path);
+
+          SKIF_ImGui_PopDisableState  (dump_busy);
+
+          SKIF_ImGui_SetMouseCursorHand ();
+          SKIF_ImGui_SetHoverText       (SK_WideCharToUTF8 (dump_path).c_str());
+        }
       }
 
       if (ImGui::Selectable  (LI_(ICON_FA_SQUARE_XMARK, "End task")))
@@ -1959,6 +2092,20 @@ SKIF_UI_Tab_DrawMonitor (void)
   ImGui::EndChild      ( );
 
 #pragma endregion
+
+  // Failed to write the minidump requested through the process menu
+
+  if (process_dump.state.load ( ) == process_dump_s::Failed)
+  {
+    const std::wstring error = SKIF_Util_GetErrorAsWStr (process_dump.error);
+
+    PLOG_ERROR << "Could not write a minidump of process " << process_dump.pid << " to " << process_dump.path << ": " << error;
+
+    SKIF_ImGui_InfoMessage (_("Error"), std::string (_("Could not write the minidump:")) + "\n\n" + SK_WideCharToUTF8 (process_dump.path)
+                                                                                         + "\n"   + SK_WideCharToUTF8 (error));
+
+    process_dump.state.store (process_dump_s::Idle);
+  }
 
   // Confirm prompt
 

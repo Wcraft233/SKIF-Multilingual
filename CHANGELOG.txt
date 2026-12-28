@@ -31,6 +31,7 @@
  + Reordered the tabs.
  + Settings: Added in-game keybindings and improved gamepad button rebinding.
  + Added a service toggle in the bottom left corner.
+ + Monitor: Added "Write minidump" to the process menu.
  + The Start Service hotkey now also whitelists the game in the foreground,
      and restarts the service if Special K was already loaded in it.
  + Added an option to ignore the blacklist.

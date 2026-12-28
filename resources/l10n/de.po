@@ -2848,6 +2848,14 @@ msgstr ""
 msgid "End task"
 msgstr "Task beenden"
 
+#: src/tabs/monitor.cpp
+msgid "Write minidump"
+msgstr "Minidump schreiben"
+
+#: src/tabs/monitor.cpp
+msgid "Could not write the minidump:"
+msgstr "Der Minidump konnte nicht geschrieben werden:"
+
 #: src/tabs/monitor.cpp:1693 src/tabs/monitor.cpp:1713
 msgid "Status"
 msgstr "Status"

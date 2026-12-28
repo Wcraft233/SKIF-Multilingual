@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SKIF\n"
 "Report-Msgid-Bugs-To: https://github.com/SpecialKO/SKIF/issues\n"
-"POT-Creation-Date: 2026-12-18 19:39+0100\n"
+"POT-Creation-Date: 2026-12-28 00:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -268,10 +268,10 @@ msgstr ""
 #: src/tabs/library/library_popups.cpp:503
 #: src/tabs/local.cpp:1213
 #: src/tabs/local.cpp:1238
-#: src/tabs/monitor.cpp:1983
-#: src/tabs/monitor.cpp:2001
-#: src/tabs/monitor.cpp:2088
-#: src/tabs/monitor.cpp:2121
+#: src/tabs/monitor.cpp:2130
+#: src/tabs/monitor.cpp:2148
+#: src/tabs/monitor.cpp:2235
+#: src/tabs/monitor.cpp:2268
 #: src/utility/skif_imgui.cpp:1880
 #: src/utility/skplugin.cpp:248
 #: src/utility/skplugin.cpp:257
@@ -516,7 +516,7 @@ msgid "Licenses"
 msgstr ""
 
 #: src/tabs/about.cpp:448
-#: src/tabs/monitor.cpp:919
+#: src/tabs/monitor.cpp:1034
 msgid "Components:"
 msgstr ""
 
@@ -796,15 +796,15 @@ msgstr ""
 #: src/tabs/hardware.cpp:981
 #: src/tabs/library/library_popups.cpp:350
 #: src/tabs/library/library_popups.cpp:360
-#: src/tabs/monitor.cpp:1706
-#: src/tabs/monitor.cpp:1899
+#: src/tabs/monitor.cpp:1839
+#: src/tabs/monitor.cpp:2032
 #: src/utility/skif_imgui.cpp:1882
 msgid "Yes"
 msgstr ""
 
 #: src/tabs/hardware.cpp:983
-#: src/tabs/monitor.cpp:1706
-#: src/tabs/monitor.cpp:1899
+#: src/tabs/monitor.cpp:1839
+#: src/tabs/monitor.cpp:2032
 #: src/tabs/settings.cpp:1747
 #: src/utility/skif_imgui.cpp:1883
 msgid "No"
@@ -1104,6 +1104,7 @@ msgstr ""
 #: src/tabs/ini_editor.cpp:179
 #: src/tabs/ini_editor.cpp:206
 #: src/tabs/ini_editor.cpp:350
+#: src/tabs/monitor.cpp:2104
 msgid "Error"
 msgstr ""
 
@@ -1398,7 +1399,7 @@ msgstr ""
 #: src/tabs/library/library_menus.cpp:638
 #: src/tabs/library/library_menus.cpp:1332
 #: src/tabs/library/library_menus.cpp:1460
-#: src/tabs/monitor.cpp:1623
+#: src/tabs/monitor.cpp:1738
 msgid "Browse"
 msgstr ""
 
@@ -1523,8 +1524,8 @@ msgstr ""
 #: src/tabs/library/library_menus.cpp:916
 #: src/tabs/library/library_menus.cpp:2310
 #: src/tabs/library/library_properties.cpp:929
-#: src/tabs/monitor.cpp:2087
-#: src/tabs/monitor.cpp:2095
+#: src/tabs/monitor.cpp:2234
+#: src/tabs/monitor.cpp:2242
 msgid "Remove"
 msgstr ""
 
@@ -1707,7 +1708,7 @@ msgstr ""
 
 #: src/tabs/library/library_menus.cpp:1334
 #: src/tabs/library/library_menus.cpp:1430
-#: src/tabs/monitor.cpp:886
+#: src/tabs/monitor.cpp:1001
 msgid "Install folder"
 msgstr ""
 
@@ -1731,7 +1732,7 @@ msgstr ""
 
 #: src/tabs/library/library_menus.cpp:1559
 #: src/tabs/library/library_menus.cpp:1890
-#: src/tabs/monitor.cpp:1568
+#: src/tabs/monitor.cpp:1683
 #: src/tabs/settings.cpp:2614
 #: src/utility/ini_presets.cpp:302
 msgid "Reset"
@@ -1916,7 +1917,7 @@ msgstr ""
 #. TRANSLATORS: {0} is the name of a game
 #. TRANSLATORS: {0} is the file name of a process
 #: src/tabs/library/library_popups.cpp:457
-#: src/tabs/monitor.cpp:1973
+#: src/tabs/monitor.cpp:2120
 msgid "Do you want to end {0}?"
 msgstr ""
 
@@ -1926,13 +1927,13 @@ msgstr ""
 
 #: src/tabs/library/library_popups.cpp:462
 #: src/tabs/library/library_popups.cpp:486
-#: src/tabs/monitor.cpp:1982
-#: src/tabs/monitor.cpp:1987
+#: src/tabs/monitor.cpp:2129
+#: src/tabs/monitor.cpp:2134
 msgid "End Process"
 msgstr ""
 
 #: src/tabs/library/library_popups.cpp:470
-#: src/tabs/monitor.cpp:1968
+#: src/tabs/monitor.cpp:2115
 msgid "Task Manager"
 msgstr ""
 
@@ -2707,242 +2708,250 @@ msgid "Some leftover files may still be present in the game folder."
 msgstr ""
 
 #. TRANSLATORS: {0} is a circle icon
-#: src/tabs/monitor.cpp:727
+#: src/tabs/monitor.cpp:842
 msgid "Use the below list to identify injected processes using the {0} status indicator to the left. Note that while a lot of processes might have Special K injected in them, only those that are whitelisted and use a render API will see Special K active. Remaining processes have it inert and can be ignored."
 msgstr ""
 
-#: src/tabs/monitor.cpp:736
+#: src/tabs/monitor.cpp:851
 msgid "Show misc processes"
 msgstr ""
 
 #. TRANSLATORS: {0} is a circle icon
-#: src/tabs/monitor.cpp:740
+#: src/tabs/monitor.cpp:855
 msgid ""
 "If this is enabled the below list will also include uninjected processes.\n"
 "This is indicated by the lack of a {0} icon under the Status column."
 msgstr ""
 
-#: src/tabs/monitor.cpp:745
+#: src/tabs/monitor.cpp:860
 msgctxt "update speed"
 msgid "Paused"
 msgstr ""
 
-#: src/tabs/monitor.cpp:746
+#: src/tabs/monitor.cpp:861
 msgctxt "update speed"
 msgid "Slow"
 msgstr ""
 
-#: src/tabs/monitor.cpp:747
+#: src/tabs/monitor.cpp:862
 msgctxt "update speed"
 msgid "Normal"
 msgstr ""
 
-#: src/tabs/monitor.cpp:748
+#: src/tabs/monitor.cpp:863
 msgctxt "update speed"
 msgid "High"
 msgstr ""
 
-#: src/tabs/monitor.cpp:759
-#: src/tabs/monitor.cpp:767
+#: src/tabs/monitor.cpp:874
+#: src/tabs/monitor.cpp:882
 msgid "Update speed:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:818
-#: src/tabs/monitor.cpp:1783
+#: src/tabs/monitor.cpp:933
+#: src/tabs/monitor.cpp:1916
 msgid "Real-time updates are paused."
 msgstr ""
 
-#: src/tabs/monitor.cpp:828
+#: src/tabs/monitor.cpp:943
 msgid "Toggle Service:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:832
+#: src/tabs/monitor.cpp:947
 msgid "A forced stop of the service may sometime help in case of an issue, even if the service is not currently running."
 msgstr ""
 
-#: src/tabs/monitor.cpp:839
+#: src/tabs/monitor.cpp:954
 msgid "Force start"
 msgstr ""
 
-#: src/tabs/monitor.cpp:840
+#: src/tabs/monitor.cpp:955
 msgid "Force stop"
 msgstr ""
 
-#: src/tabs/monitor.cpp:874
+#: src/tabs/monitor.cpp:989
 #: src/utility/injection.cpp:1063
 msgid "Stop automatically"
 msgstr ""
 
-#: src/tabs/monitor.cpp:880
+#: src/tabs/monitor.cpp:995
 #: src/utility/injection.cpp:1069
 msgid ""
 "This controls whether the configured auto-stop behavior (see Settings tab) should be used when the service is manually started.\n"
 "Note that having this unchecked does not disable the auto-stop behavior if a game is launched without the service already running."
 msgstr ""
 
-#: src/tabs/monitor.cpp:909
+#: src/tabs/monitor.cpp:1024
 msgid "Status:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1551
+#: src/tabs/monitor.cpp:1666
 msgid "Actions:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1556
+#: src/tabs/monitor.cpp:1671
 msgid "Whitelist"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1562
+#: src/tabs/monitor.cpp:1677
 msgid "Blacklist"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1580
+#: src/tabs/monitor.cpp:1695
 msgid "Remove the whitelist and blacklist patterns matching this process."
 msgstr ""
 
-#: src/tabs/monitor.cpp:1632
+#: src/tabs/monitor.cpp:1755
+msgid "Write minidump"
+msgstr ""
+
+#: src/tabs/monitor.cpp:1765
 msgid "End task"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1715
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1848
 msgid "Status"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1723
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1856
 msgid "PID"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1731
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1864
 msgid "Type"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1735
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1868
 msgid "Handles"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1739
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1872
 msgid "Arch"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1747
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1880
 msgid "Admin"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1695
-#: src/tabs/monitor.cpp:1755
+#: src/tabs/monitor.cpp:1828
+#: src/tabs/monitor.cpp:1888
 msgid "Process Name"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1717
+#: src/tabs/monitor.cpp:1850
 msgid "Injection status"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1725
+#: src/tabs/monitor.cpp:1858
 msgid "Process ID"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1740
+#: src/tabs/monitor.cpp:1873
 msgid "CPU architecture"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1748
+#: src/tabs/monitor.cpp:1881
 msgid "Elevated process"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1756
+#: src/tabs/monitor.cpp:1889
 msgid "Process name"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1781
+#: src/tabs/monitor.cpp:1914
 msgid "Error occurred when trying to locate type index for events!"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1785
+#: src/tabs/monitor.cpp:1918
 msgid "Special K is currently not injected in any process."
 msgstr ""
 
-#: src/tabs/monitor.cpp:1821
+#: src/tabs/monitor.cpp:1954
 msgid "Process is blacklisted"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1827
+#: src/tabs/monitor.cpp:1960
 msgid "Process is whitelisted"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1840
+#: src/tabs/monitor.cpp:1973
 msgctxt "injection status"
 msgid "Active"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1844
+#: src/tabs/monitor.cpp:1977
 msgctxt "injection status"
 msgid "Local"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1849
+#: src/tabs/monitor.cpp:1982
 msgctxt "injection status"
 msgid "Inert"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1852
-#: src/tabs/monitor.cpp:1861
+#: src/tabs/monitor.cpp:1985
+#: src/tabs/monitor.cpp:1994
 msgctxt "injection status"
 msgid "Stuck (end the process to eject Special K)"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1858
+#: src/tabs/monitor.cpp:1991
 msgctxt "injection status"
 msgid "Inert (potentially stuck)"
 msgstr ""
 
-#: src/tabs/monitor.cpp:1919
+#: src/tabs/monitor.cpp:2052
 msgid "Injection status cannot be determined due to a lack of permissions."
 msgstr ""
 
-#: src/tabs/monitor.cpp:1975
+#: src/tabs/monitor.cpp:2104
+msgid "Could not write the minidump:"
+msgstr ""
+
+#: src/tabs/monitor.cpp:2122
 msgid "If an open program is associated with this process, it will close and you will lose any unsaved data. If you end a system process, it might result in system instability. Are you sure you want to continue?"
 msgstr ""
 
-#: src/tabs/monitor.cpp:2018
+#: src/tabs/monitor.cpp:2165
 msgid "Reset Whitelist / Blacklist"
 msgstr ""
 
 #. TRANSLATORS: {0} is the file name of a process
-#: src/tabs/monitor.cpp:2045
+#: src/tabs/monitor.cpp:2192
 msgid "Patterns matching {0}:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:2049
+#: src/tabs/monitor.cpp:2196
 msgid "Whitelist:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:2050
+#: src/tabs/monitor.cpp:2197
 msgid "Blacklist:"
 msgstr ""
 
-#: src/tabs/monitor.cpp:2054
+#: src/tabs/monitor.cpp:2201
 msgid "No whitelist or blacklist patterns of yours match this process."
 msgstr ""
 
-#: src/tabs/monitor.cpp:2066
+#: src/tabs/monitor.cpp:2213
 msgid "The process is also whitelisted by the built-in pattern \"{0}\", which cannot be removed."
 msgstr ""
 
-#: src/tabs/monitor.cpp:2067
+#: src/tabs/monitor.cpp:2214
 msgid "The process is also blacklisted by the built-in pattern \"{0}\", which cannot be removed."
 msgstr ""
 
-#: src/tabs/monitor.cpp:2074
+#: src/tabs/monitor.cpp:2221
 msgid "Removing a pattern affects every application it matches, not just this one. Do you want to remove the patterns listed above?"
 msgstr ""
 
-#: src/tabs/monitor.cpp:2081
+#: src/tabs/monitor.cpp:2228
 msgid "The changes could not be saved!"
 msgstr ""
 
