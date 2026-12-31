@@ -661,6 +661,7 @@ struct app_record_s {
 
   // Selection
   virtual void         LoadStoreDetails           (void)       { }                   // Main thread, before the game worker runs (Steam: appinfo.vdf)
+  virtual int          GetClientDefaultLaunch     (const std::set <std::string>& apptickets) { UNREFERENCED_PARAMETER (apptickets); return -1; } // Game worker: the launch config (id) the user prefers in the store client, which makes it the primary one; -1 = none (Steam)
 
   // State set in the store client (Steam), used as defaults when SKIF's own value is unset (-1)
   virtual int          GetClientFavorite          (void) const { return 0; }         // 1 = favorited in the store client

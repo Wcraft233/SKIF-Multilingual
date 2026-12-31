@@ -280,6 +280,8 @@ bool                         SKIF_Steam_areLibrariesSignaled     (void);
 void                         SKIF_Steam_GetInstalledAppIDs       (app_list_t *apps);
 void                         SKIF_Steam_SaveManifestCache        (void); // Library worker, after the games are processed: saves the cache of the Steam manifests (Assets\Cache\SteamManifests.json)
 bool                         SKIF_Steam_HasActiveProcessChanged  (app_list_t *apps, std::set <std::string> *apptickets);
+const std::string&           SKIF_Steam_GetClientLanguage        (void);
+int                          SKIF_Steam_GetLaunchOptionType      (const char* type);
 SteamId3_t                   SKIF_Steam_GetCurrentUser           (void);
 DWORD                        SKIF_Steam_GetActiveProcess         (void);
 std::wstring                 SKIF_Steam_GetAppStateString        (HKEY* hKey, const wchar_t *wszStateKey);
@@ -303,7 +305,19 @@ struct app_record_steam_s : app_record_store_s <app_record_steam_s, app_record_s
   struct steam_s {
     struct {
       std::string launch_option        = ""; // Holds the custom launch option set in the Steam client
+      std::map <std::string, int>
+                  default_launch;            // The preferred launch options set in the Steam client (see GetClientDefaultLaunch)
     } local;
+
+    // The launch options as the Steam client lists them to the user, and the name it uses for the game (appinfo.vdf)
+    struct client_launch_option_s {
+      int         id_steam             = 0;  // Same as launch_config_s::id_steam
+      int         type                 = 0;  // ELaunchOptionType of the Steam client
+      std::string description;               // In the language of the Steam client
+      std::string requires_dlc;
+    };
+    std::vector <client_launch_option_s> client_launch_options;
+    std::string  client_name;
 
     struct {
       int hidden   = 0; // Hidden in Steam Client (not the same as flagged as private)
@@ -335,6 +349,9 @@ struct app_record_steam_s : app_record_store_s <app_record_steam_s, app_record_s
   bool         RequiresValidExecutable (void) const override { return false; } // Launches through the Steam client
   void         WhitelistForInjection   (launch_config_s* config) override { UNREFERENCED_PARAMETER (config); } // Steam games need no manual whitelisting
   bool         PrefersInstantLaunch    (bool viaPlatform, launch_config_s* config) const override;
+  // The primary launch config is not always the first one of the game (id 0), e.g. if that one requires a beta branch.
+  //   Unlike other clients, Steam does not start a fixed one: it uses the user's preferred launch option, or asks
+  bool         ClientCanLaunch         (const launch_config_s& lc) const override { return (! lc.custom_skif && ! lc.custom_user && ! launch_configs.empty ( ) && lc.id == launch_configs.begin ( )->second.id); }
   void         Launch                  (const launch_context_s& ctx) override;
   uint32_t     GetSteamAppID           (void) const override { return id; }
   std::string  GetStoreLaunchOptions   (uint32_t steamAppID) override;
@@ -376,6 +393,7 @@ struct app_record_steam_s : app_record_store_s <app_record_steam_s, app_record_s
   void         ResolveInstallDirectory    (void) override;
   void         ResolveStoreDetails        (void) override;
   void         LoadStoreDetails           (void) override;
+  int          GetClientDefaultLaunch     (const std::set <std::string>& apptickets) override;
   bool         CanLaunchExecutableDirectly(void) override;
 
   // Library processing: the app manifest is in the library the game is installed to (known from the library scan)
@@ -402,12 +420,13 @@ struct app_record_steam_s : app_record_store_s <app_record_steam_s, app_record_s
 
     const steam_s& o = static_cast <const app_record_steam_s&> (other).steam;
 
-    return (steam.manifest_data       == o.manifest_data       &&
-            steam.manifest_path       == o.manifest_path       &&
-            steam.branch              == o.branch              &&
-            steam.local.launch_option == o.local.launch_option &&
-            steam.shared.hidden       == o.shared.hidden       &&
-            steam.shared.favorite     == o.shared.favorite     &&
-            steam.shared.tags         == o.shared.tags);
+    return (steam.manifest_data        == o.manifest_data        &&
+            steam.manifest_path        == o.manifest_path        &&
+            steam.branch               == o.branch               &&
+            steam.local.launch_option  == o.local.launch_option  &&
+            steam.local.default_launch == o.local.default_launch &&
+            steam.shared.hidden        == o.shared.hidden        &&
+            steam.shared.favorite      == o.shared.favorite      &&
+            steam.shared.tags          == o.shared.tags);
   }
 };

@@ -573,6 +573,14 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
 
   bool get_library_asset_paths = true;
 
+  // Launch options (by Steam's index) and the game's name as the Steam client shows them (see GetClientDefaultLaunch)
+  const std::string&          client_language = SKIF_Steam_GetClientLanguage ( );
+  std::map <int, int>         client_types;
+  std::map <int, std::string> client_descriptions;
+
+  pAppRecord->steam.client_name.clear           ( );
+  pAppRecord->steam.client_launch_options.clear ( );
+
   pAppRecord->install_dir =
     SK_UseManifestToGetInstallDir (pAppRecord);
 
@@ -721,6 +729,21 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
         }
       }
 
+      // The name in the language of the Steam client goes before the regular one (the order of the sections varies)
+      if (finished_section.name._Equal ("appinfo.common"))
+      {
+        for (auto& key : finished_section.keys)
+          if (! _stricmp (key.first, "name") && pAppRecord->steam.client_name.empty ( ))
+            pAppRecord->steam.client_name = (const char *)key.second.second;
+      }
+
+      else if (finished_section.name._Equal ("appinfo.common.name_localized"))
+      {
+        for (auto& key : finished_section.keys)
+          if (! _stricmp (key.first, client_language.c_str ( )) && *(const char *)key.second.second != '\0')
+            pAppRecord->steam.client_name = (const char *)key.second.second;
+      }
+
       if ( get_library_asset_paths &&
            finished_section.name._Equal ("appinfo.common.library_assets_full.library_capsule.image") )
       {
@@ -774,6 +797,21 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
         launch_cfg.id       = launch_idx_skif;
         launch_cfg.id_steam = launch_idx_steam;
 
+        // appinfo.config.launch.<N>.description_loc -- the description per language
+        if (finished_section.name.ends_with (".description_loc"))
+        {
+          std::string& description = client_descriptions [launch_idx_steam];
+
+          for (auto& key : finished_section.keys)
+          {
+            if (! _stricmp (key.first, client_language.c_str ( )) ||
+               (! _stricmp (key.first, "english") && description.empty ( )))
+              description = (const char *)key.second.second;
+          }
+
+          continue;
+        }
+
         // Holds Widechar strings (external)
         std::unordered_map <std::string, std::wstring*>
           wstring_map = {
@@ -824,6 +862,9 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
 
           else if (! _stricmp (key.first, "type"))
           {
+            client_types [idx] =
+              SKIF_Steam_GetLaunchOptionType ((const char *)key.second.second);
+
             if (! _stricmp ((char *)key.second.second,      "default"))
               pAppRecord->launch_configs [idx].type =
                 app_record_s::launch_config_s::Type::Default;
@@ -888,6 +929,44 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
   if (get_library_asset_paths)
   {
     pAppRecord->common_config.boxart_hash = "library_600x900.jpg";
+  }
+
+  // Keep the launch options the Steam client offers the user, in its order: those for this OS and the current branch.
+  //   The ones that require a DLC are filtered later, as that depends on the user
+  {
+#ifdef _WIN64
+    const bool is64BitOS = true;
+#else
+    BOOL       bWow64    = FALSE;
+    const bool is64BitOS = (IsWow64Process (GetCurrentProcess ( ), &bWow64) && bWow64);
+#endif
+
+    for (const auto& [index, launch] : pAppRecord->launch_configs)
+    {
+      if (! app_record_s::supports (launch.platforms, app_record_s::Platform::Windows) || launch.executable.empty ( ))
+        continue;
+
+      if (launch.cpu_type == ((is64BitOS) ? app_record_s::CPUType::x86 : app_record_s::CPUType::x64))
+        continue;
+
+      if (! launch.branches.empty ( ) && launch.branches.count (pAppRecord->steam.branch) == 0)
+        continue;
+
+      app_record_steam_s::steam_s::client_launch_option_s option;
+      option.id_steam     = index;
+      option.requires_dlc = launch.requires_dlc;
+
+      if (auto type = client_types.find (index); type != client_types.end ( ))
+        option.type       = type->second;
+
+      if (auto desc = client_descriptions.find (index); desc != client_descriptions.end ( ))
+        option.description = desc->second;
+
+      if (option.description.empty ( ))
+        option.description = SK_WideCharToUTF8 (launch.description);
+
+      pAppRecord->steam.client_launch_options.push_back (std::move (option));
+    }
   }
 
   // At this point, since we used Steam's index as the position to stuff data into, the vector has
@@ -973,8 +1052,10 @@ skValveDataFile::getAppInfo ( uint32_t appid, app_list_t *apps )
     const wchar_t* pwszExtension =
       PathFindExtension (launch.executable.c_str());
 
-    // If we cannot find an extension, or if it's not .exe, flag the launch config as invalid
-    if (pwszExtension == NULL || (pwszExtension + 1) == NULL || _wcsicmp (pwszExtension, L".exe") != 0)
+    // If it's not an executable or a batch file (e.g. Selaco), flag the launch config as invalid
+    if (_wcsicmp (pwszExtension, L".exe") != 0 &&
+        _wcsicmp (pwszExtension, L".bat") != 0 &&
+        _wcsicmp (pwszExtension, L".cmd") != 0)
       launch.valid = 0;
 
     // Clean valid executable paths

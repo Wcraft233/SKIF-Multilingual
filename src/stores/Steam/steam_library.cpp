@@ -1036,6 +1036,8 @@ struct localconfig_cache_s {
                                                  size   = 0;
   bool                                           parsed = false; // The file was parsed and had content
   std::unordered_map <std::string, std::string>  launch_options; // App ID -> "LaunchOptions"
+  std::unordered_map <std::string, std::map <std::string, int>>
+                                                 default_launch; // App ID -> "DefaultLaunchOption" (see GetClientDefaultLaunch)
   std::vector <std::string>                      apptickets;     // App IDs under "apptickets"
 };
 
@@ -1064,6 +1066,9 @@ SKIF_Steam_LoadSavedLocalConfig (localconfig_cache_s& cache, const std::wstring&
     for (const auto& [id, options] : saved.at ("launch_options").items ( ))
       loaded.launch_options.emplace (id, options.get <std::string> ( ));
 
+    for (const auto& [id, options] : saved.at ("default_launch").items ( ))
+      loaded.default_launch.emplace (id, options.get <std::map <std::string, int>> ( ));
+
     for (const auto& appticket : saved.at ("apptickets"))
       loaded.apptickets.push_back (appticket.get <std::string> ( ));
   }
@@ -1084,10 +1089,128 @@ SKIF_Steam_SaveLocalConfig (const localconfig_cache_s& cache)
     { "size",           cache.size                     },
     { "parsed",         cache.parsed                   },
     { "launch_options", cache.launch_options           },
+    { "default_launch", cache.default_launch           },
     { "apptickets",     cache.apptickets               }
   };
 
   SKIF_Library_WriteCache (L"steam-localconfig.json", saved);
+}
+
+// Used by the library worker, the game worker, and the main thread (SKIF_Steam_HasActiveProcessChanged), hence the lock
+static std::mutex          s_localconfigMutex;
+static localconfig_cache_s s_localconfig;
+
+// Reads localconfig.vdf of the user into s_localconfig, if it has changed since. s_localconfigMutex must be held
+static bool
+SKIF_Steam_UpdateLocalConfig (SteamId3_t userid)
+{
+  localconfig_cache_s& cache = s_localconfig;
+
+  std::wstring path = SKIF_Steam_GetUserConfigStorePath (userid, ConfigStore_UserLocal);
+
+  uint64_t write = 0,
+           size  = 0;
+
+  if (! SKIF_Library_GetFileStamp (path, write, size))
+    return false;
+
+  if (cache.path == path && cache.write == write && cache.size == size)
+    return true;
+
+  // Saved by an earlier run (Assets\Cache\steam-localconfig.json)?
+  if (SKIF_Steam_LoadSavedLocalConfig (cache, path, write, size))
+  {
+    PLOG_INFO << "Using the saved values of Steam's user local config (unchanged since it was last read)...";
+    return true;
+  }
+
+  PLOG_INFO << "Reading Steam's user local config...";
+
+  cache       = { };
+  cache.path  = path;
+  cache.write = write;
+  cache.size  = size;
+
+  // Implementation using the ValveFileVDF project
+  std::ifstream file (path);
+
+  if (file.is_open())
+  {
+    try
+    {
+      auto user_localconfig = tyti::vdf::read(file);
+      file.close();
+
+      if (user_localconfig.childs.size() > 0)
+      {
+        // LaunchOptions are tracked at "UserLocalConfigStore" -> "Software" -> "valve" -> "Steam" -> "apps" -> "<app-id>" -> "LaunchOptions"
+        std::shared_ptr <tyti::vdf::object>
+                                         apps_localconfig = SKIF_VDF_ciSearch ("Software", &user_localconfig.childs);
+        if (apps_localconfig != nullptr) apps_localconfig = SKIF_VDF_ciSearch ("Valve",    &apps_localconfig->childs);
+        if (apps_localconfig != nullptr) apps_localconfig = SKIF_VDF_ciSearch ("Steam",    &apps_localconfig->childs);
+        if (apps_localconfig != nullptr) apps_localconfig = SKIF_VDF_ciSearch ("Apps",     &apps_localconfig->childs);
+
+        if (apps_localconfig != nullptr)
+        {
+          for (auto& lc_app : apps_localconfig->childs)
+          {
+            auto& attribs = lc_app.second->attribs;
+
+            if (! attribs.empty() && attribs.count("LaunchOptions") > 0)
+              cache.launch_options.emplace (lc_app.first, attribs.at("LaunchOptions"));
+          }
+        }
+
+        // The preferred launch options are tracked at "UserLocalConfigStore" -> "WebStorage" -> "apps" -> "<app-id>" -> "DefaultLaunchOption"
+        std::shared_ptr <tyti::vdf::object>
+                                       apps_webstorage = SKIF_VDF_ciSearch ("WebStorage", &user_localconfig.childs);
+        if (apps_webstorage != nullptr) apps_webstorage = SKIF_VDF_ciSearch ("Apps",       &apps_webstorage->childs);
+
+        if (apps_webstorage != nullptr)
+        {
+          for (auto& ws_app : apps_webstorage->childs)
+          {
+            auto preferred = SKIF_VDF_ciSearch ("DefaultLaunchOption", &ws_app.second->childs);
+
+            if (preferred == nullptr)
+              continue;
+
+            for (auto& [hash, position] : preferred->attribs)
+              cache.default_launch [ws_app.first].emplace (hash, std::atoi (position.c_str ( )));
+          }
+        }
+
+        // AppTickets are tracked at "UserLocalConfigStore" -> "apptickets" -> "<app-id>"
+        // This is used to determine if a DLC related launch option should be visible
+        std::shared_ptr <tyti::vdf::object>
+          apptickets_localconfig =
+            SKIF_VDF_ciSearch ("apptickets", &user_localconfig.childs);
+
+        if (apptickets_localconfig != nullptr)
+        {
+          for (auto& child : apptickets_localconfig->attribs)
+          {
+            if (! child.first.empty())
+              cache.apptickets.push_back (child.first);
+          }
+        }
+
+        cache.parsed = true;
+      }
+    }
+
+    // I don't expect this to throw any std::out_of_range exceptions any more
+    //   but one can never be too sure when it comes to data structures like these.
+    //     - Aemony
+    catch (const std::exception& e)
+    {
+      PLOG_ERROR << "Unknown error occurred when trying to parse localconfig.vdf: " << e.what ();
+    }
+  }
+
+  SKIF_Steam_SaveLocalConfig (cache);
+
+  return true;
 }
 
 bool
@@ -1113,96 +1236,12 @@ SKIF_Steam_PreloadUserLocalConfig (SteamId3_t userid, app_list_t *apps, std::set
   if (userid == 0)
     return false;
 
-  // Also called by the main thread (SKIF_Steam_HasActiveProcessChanged), hence the lock
-  static std::mutex          cache_mutex;
-  static localconfig_cache_s cache;
+  std::scoped_lock cache_lock (s_localconfigMutex);
 
-  std::wstring path = SKIF_Steam_GetUserConfigStorePath (userid, ConfigStore_UserLocal);
-
-  uint64_t write = 0,
-           size  = 0;
-
-  if (! SKIF_Library_GetFileStamp (path, write, size))
+  if (! SKIF_Steam_UpdateLocalConfig (userid))
     return false;
 
-  std::scoped_lock cache_lock (cache_mutex);
-
-  if (cache.path == path && cache.write == write && cache.size == size)
-    PLOG_INFO << "Preloading Steam user local config (unchanged; using the values read before)...";
-
-  // Saved by an earlier run (Assets\Cache\steam-localconfig.json)?
-  else if (SKIF_Steam_LoadSavedLocalConfig (cache, path, write, size))
-    PLOG_INFO << "Preloading Steam user local config (unchanged since it was last read; using the saved values)...";
-
-  else
-  {
-    PLOG_INFO << "Preloading Steam user local config...";
-
-    cache       = { };
-    cache.path  = path;
-    cache.write = write;
-    cache.size  = size;
-
-    // Implementation using the ValveFileVDF project
-    std::ifstream file (path);
-
-    if (file.is_open())
-    {
-      try
-      {
-        auto user_localconfig = tyti::vdf::read(file);
-        file.close();
-
-        if (user_localconfig.childs.size() > 0)
-        {
-          // LaunchOptions are tracked at "UserLocalConfigStore" -> "Software" -> "valve" -> "Steam" -> "apps" -> "<app-id>" -> "LaunchOptions"
-          std::shared_ptr <tyti::vdf::object>
-                                           apps_localconfig = SKIF_VDF_ciSearch ("Software", &user_localconfig.childs);
-          if (apps_localconfig != nullptr) apps_localconfig = SKIF_VDF_ciSearch ("Valve",    &apps_localconfig->childs);
-          if (apps_localconfig != nullptr) apps_localconfig = SKIF_VDF_ciSearch ("Steam",    &apps_localconfig->childs);
-          if (apps_localconfig != nullptr) apps_localconfig = SKIF_VDF_ciSearch ("Apps",     &apps_localconfig->childs);
-
-          if (apps_localconfig != nullptr)
-          {
-            for (auto& lc_app : apps_localconfig->childs)
-            {
-              auto& attribs = lc_app.second->attribs;
-
-              if (! attribs.empty() && attribs.count("LaunchOptions") > 0)
-                cache.launch_options.emplace (lc_app.first, attribs.at("LaunchOptions"));
-            }
-          }
-
-          // AppTickets are tracked at "UserLocalConfigStore" -> "apptickets" -> "<app-id>"
-          // This is used to determine if a DLC related launch option should be visible
-          std::shared_ptr <tyti::vdf::object>
-            apptickets_localconfig =
-              SKIF_VDF_ciSearch ("apptickets", &user_localconfig.childs);
-
-          if (apptickets_localconfig != nullptr)
-          {
-            for (auto& child : apptickets_localconfig->attribs)
-            {
-              if (! child.first.empty())
-                cache.apptickets.push_back (child.first);
-            }
-          }
-
-          cache.parsed = true;
-        }
-      }
-
-      // I don't expect this to throw any std::out_of_range exceptions any more
-      //   but one can never be too sure when it comes to data structures like these.
-      //     - Aemony
-      catch (const std::exception& e)
-      {
-        PLOG_ERROR << "Unknown error occurred when trying to parse localconfig.vdf: " << e.what ();
-      }
-    }
-
-    SKIF_Steam_SaveLocalConfig (cache);
-  }
+  const localconfig_cache_s& cache = s_localconfig;
 
   // Preload LaunchOptions...
   for (auto& app : *apps)
@@ -1213,6 +1252,10 @@ SKIF_Steam_PreloadUserLocalConfig (SteamId3_t userid, app_list_t *apps, std::set
     auto lc_app = cache.launch_options.find (std::to_string(app.second->id));
     if ( lc_app != cache.launch_options.end ( ))
       AsSteamRecord (app)->steam.local.launch_option = lc_app->second;
+
+    auto dl_app = cache.default_launch.find (std::to_string(app.second->id));
+    if ( dl_app != cache.default_launch.end ( ))
+      AsSteamRecord (app)->steam.local.default_launch = dl_app->second;
   }
 
   // Preload DLC ownership (naively assume an app ticket indicates ownership)
@@ -3014,6 +3057,193 @@ app_record_steam_s::LoadStoreDetails (void)
   // The appinfo.vdf reader arrives with the first library (SwapInPopulatedGames): until then there is nothing to read
   if (! processed && appinfo != nullptr)
     appinfo->getAppInfo ( id, &_games.GetApps() );
+}
+
+// The language of the Steam client, as named in appinfo.vdf (e.g. english)
+const std::string&
+SKIF_Steam_GetClientLanguage (void)
+{
+  static const std::string language = [](void) -> std::string
+  {
+    wchar_t wszLanguage [64] = { };
+    DWORD   dwSize           = sizeof (wszLanguage);
+
+    if (RegGetValueW (HKEY_CURRENT_USER, LR"(SOFTWARE\Valve\Steam)", L"Language", RRF_RT_REG_SZ, nullptr, wszLanguage, &dwSize) == ERROR_SUCCESS && wszLanguage[0] != L'\0')
+      return SK_WideCharToUTF8 (wszLanguage);
+
+    return "english";
+  } ( );
+
+  return language;
+}
+
+// ELaunchOptionType of the Steam client, and the name each type has in the text it shows for it
+enum SKIF_Steam_LaunchOptionType {
+  LaunchOptionType_None      = 0,
+  LaunchOptionType_Default   = 1,
+  LaunchOptionType_Config    = 4,
+  LaunchOptionType_VR        = 5,
+  LaunchOptionType_Server    = 6,
+  LaunchOptionType_Editor    = 7,
+  LaunchOptionType_Manual    = 8,
+  LaunchOptionType_Option1   = 10,
+  LaunchOptionType_Option3   = 12,
+  LaunchOptionType_OculusVR  = 13,
+  LaunchOptionType_OpenXR    = 16
+};
+
+static constexpr struct { int type; const char* appinfo; const char* text; } SKIF_Steam_LaunchOptionTypes [] = {
+  {  1, "default",       ""              },
+  {  2, "safemode",      "SafeMode"      },
+  {  3, "multiplayer",   "Multiplayer"   },
+  {  4, "config",        "Config"        },
+  {  5, "vr",            "VR"            },
+  {  6, "server",        "Server"        },
+  {  7, "editor",        "Editor"        },
+  {  8, "manual",        "Manual"        },
+  {  9, "benchmark",     "Benchmark"     },
+  { 10, "option1",       ""              },
+  { 11, "option2",       ""              },
+  { 12, "option3",       ""              },
+  { 13, "othervr",       "othervr"       },
+  { 14, "openvroverlay", "openvroverlay" },
+  { 15, "osvr",          "osvr"          },
+  { 16, "openxr",        "openxr"        }
+};
+
+int
+SKIF_Steam_GetLaunchOptionType (const char* type)
+{
+  for (const auto& known : SKIF_Steam_LaunchOptionTypes)
+    if (! _stricmp (type, known.appinfo))
+      return known.type;
+
+  return LaunchOptionType_None;
+}
+
+// The launch option the user prefers in the Steam client (Properties > General, or "Always use this option" when asked).
+//
+//   Steam's UI stores it as "DefaultLaunchOption" { "<hash>" "<position>" }: the position in the list of launch options it
+//   offers the user (-1 = ask), and a hash of that list as JSON. The entry only applies to that exact list, so entries of
+//   an earlier list (or an earlier version of Steam) remain in the file and have to be ignored. The list is rebuilt here
+//   the way the Steam client does, so if that ever changes nothing matches, and there is no preferred launch option.
+int
+app_record_steam_s::GetClientDefaultLaunch (const std::set <std::string>& apptickets)
+{
+  // Pick up a change made in Steam since the library was loaded
+  if (const SteamId3_t userid = SKIF_Steam_GetCurrentUser ( ); userid != 0)
+  {
+    std::scoped_lock cache_lock (s_localconfigMutex);
+
+    if (SKIF_Steam_UpdateLocalConfig (userid) && s_localconfig.parsed)
+    {
+      auto preferred = s_localconfig.default_launch.find (std::to_string (id));
+
+      if (preferred != s_localconfig.default_launch.end ( ))
+        steam.local.default_launch = preferred->second;
+      else
+        steam.local.default_launch.clear ( );
+    }
+  }
+
+  if (steam.local.default_launch.empty ( ) || steam.client_launch_options.empty ( ))
+    return -1;
+
+  const char* play = (common_config.type == common_config_s::AppType::Application ||
+                      common_config.type == common_config_s::AppType::Tool)
+                   ? "#Steam_LaunchOption_Application"
+                   : "#Steam_LaunchOption_Game";
+
+  nlohmann::ordered_json list = nlohmann::ordered_json::array ( );
+  std::vector <int>      ids;
+
+  for (const auto& option : steam.client_launch_options)
+  {
+    if (! option.requires_dlc.empty ( ) && apptickets.count (option.requires_dlc) == 0)
+      continue;
+
+    const int   position    = static_cast <int> (ids.size ( ));
+    std::string description = play,
+                name        = steam.client_name;
+
+    auto _TypeText = [&](void)
+    {
+      for (const auto& known : SKIF_Steam_LaunchOptionTypes)
+        if (known.type == option.type)
+          return std::string ("#Steam_LaunchOption_") + known.text;
+
+      return description;
+    };
+
+    switch (option.type)
+    {
+      case LaunchOptionType_None:
+        if (position != 0)
+          description = option.description;
+        break;
+
+      case LaunchOptionType_Default:
+        break;
+
+      case LaunchOptionType_Config:
+      case LaunchOptionType_Server:
+      case LaunchOptionType_Editor:
+        if (option.description.empty ( ))
+          description = _TypeText ( );
+        else
+        {
+          description = "#Steam_LaunchOption_Application";
+          name        = option.description;
+        }
+        break;
+
+      default:
+        if (option.type < LaunchOptionType_Option1 || option.type > LaunchOptionType_Option3)
+          description = _TypeText ( );
+
+        if (! option.description.empty ( ))
+          name        = option.description;
+        break;
+    }
+
+    const bool vr     = (option.type == LaunchOptionType_VR     || (option.type >= LaunchOptionType_OculusVR && option.type <= LaunchOptionType_OpenXR));
+    const bool exempt = (option.type == LaunchOptionType_Config || (option.type >= LaunchOptionType_Server   && option.type <= LaunchOptionType_Manual));
+
+    nlohmann::ordered_json entry;
+    entry ["nIndex"]                                   = position;
+    entry ["strDescription"]                           = description;
+    entry ["strGameName"]                              = name;
+    entry ["eType"]                                    = option.type;
+    entry ["bIsVRLaunchOption"]                        = (vr)     ? 1 : 0;
+    entry ["bIsLaunchOptionTypeExemptFromGameTheater"] = (exempt) ? 1 : 0;
+
+    list.push_back (std::move (entry));
+    ids.push_back  (option.id_steam);
+  }
+
+  // The hash is calculated over the UTF-16 characters (JavaScript). Invalid UTF-8 is replaced instead of throwing
+  uint32_t hash = 0;
+
+  for (const wchar_t c : SK_UTF8ToWideChar (list.dump (-1, ' ', false, nlohmann::ordered_json::error_handler_t::replace)))
+    hash = hash * 31 + c;
+
+  auto preferred = steam.local.default_launch.find (SK_FormatString ("%x", hash));
+
+  if (preferred == steam.local.default_launch.end ( ) || preferred->second < 0 || preferred->second >= static_cast <int> (ids.size ( )))
+    return -1;
+
+  const int id_steam = ids [preferred->second];
+
+  for (const auto& [key, launch] : launch_configs)
+  {
+    if (! launch.custom_skif && ! launch.custom_user && launch.id_steam == id_steam)
+    {
+      PLOG_VERBOSE << "The preferred launch option in Steam for app ID " << id << " is " << id_steam << ": " << launch.description;
+      return key;
+    }
+  }
+
+  return -1;
 }
 
 // Do not check games that are being updated (aka installed)

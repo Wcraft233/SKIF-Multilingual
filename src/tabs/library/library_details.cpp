@@ -1358,8 +1358,22 @@ UpdateInjectionStrategy (app_record_s* pApp, std::set <std::string> apptickets)
     launch.isBlacklisted ( );
   } // End for ( auto& launch_cfg : pApp->launch_configs )
 
-  // Swap out the first element for the first valid one we found
-  if (firstValidFound != -1)
+  // The primary launch config is the one the user prefers in the store client (Steam), as that is what the client starts,
+  //   else the first valid one. The default launch config set in SKIF goes before both (GetDefaultLaunchConfig)
+  int primary = firstValidFound;
+
+  if (const int preferred = pApp->GetClientDefaultLaunch (apptickets); preferred != -1)
+  {
+    auto it = pApp->launch_configs.find (preferred);
+
+    if (it != pApp->launch_configs.end ( )             &&
+        pApp->IsLaunchConfigAvailable (it->second)     &&
+        it->second.isExecutableFullPathValid ( ))
+      primary = preferred;
+  }
+
+  // Swap out the first element for the primary one
+  if (primary != -1)
   {
     app_record_s::launch_config_s copy      = pApp->launch_configs.count (0) ?
                                               pApp->launch_configs.at    (0) :
@@ -1367,8 +1381,8 @@ UpdateInjectionStrategy (app_record_s* pApp, std::set <std::string> apptickets)
 
     if (pApp->launch_configs.count (0))
     {
-      pApp->launch_configs [0]               = pApp->launch_configs[firstValidFound];
-      pApp->launch_configs [firstValidFound] = copy;
+      pApp->launch_configs [0]       = pApp->launch_configs[primary];
+      pApp->launch_configs [primary] = copy;
     }
   }
 
