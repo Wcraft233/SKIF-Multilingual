@@ -214,6 +214,12 @@ struct app_record_s {
     } dll;
 
     std::string    localized_name; // UTF-8
+
+    bool IsLocal               (void) const { return (injection.type == Injection::Type::Local); }
+
+    // The game never finds a local DLL in a folder with a semicolon in its path (e.g. STEINS;GATE): Windows separates the
+    //   folders of the DLL search path with semicolons, so the folder of the game is taken for two others that don't exist
+    bool IsLocalDLLUnreachable (void) const { return (IsLocal ( ) && dll.full_path.find (L';') != std::wstring::npos); }
   };
 
 
@@ -504,13 +510,32 @@ struct app_record_s {
   virtual std::map <int, launch_config_s>&
                        GetOnlineLaunchConfigs  (void)             { return launch_configs; }
 
+  // The Special K install that applies to a launch config: its own (a local install may be next to only one of the
+  //   executables), else the one of the game (launch configs that were not resolved, e.g. without a valid executable)
+  const sk_install_state_s&
+                       GetInstallState         (const launch_config_s* config) const
+  {
+    return (config != nullptr && config->injection.injection.type != sk_install_state_s::Injection::Type::Unknown) ? config->injection
+                                                                                                                   : specialk.injection;
+  }
+
+  // Whether the game loads Special K by itself, from a local DLL, so that the injection service is not needed. Not for a
+  //   local DLL the game can't find: the service is used then, as its DLL looks for a local one next to the executable,
+  //     and loads that one by its full path instead of injecting itself.
+  bool                 UsesLocalInjection      (const launch_config_s* config) const
+  {
+    const sk_install_state_s& state = GetInstallState (config);
+
+    return (state.IsLocal ( ) && ! state.IsLocalDLLUnreachable ( ));
+  }
+
   // Launching. LaunchGame ( ) in library.cpp does the shared preparation (usage stats, injection
   //   service, instant-launch decision) and then calls Launch ( ) with this context.
   struct launch_context_s {
     launch_config_s* config         = nullptr; // Launch config to use
     bool             instant        = false;   // Launch the executable directly instead of through the store client
     bool             usingSK        = false;   // Special K will be injected through the global injection service
-    bool             localInjection = false;   // Special K is injected through a local DLL
+    bool             localInjection = false;   // Special K is injected through a local DLL, without the service (UsesLocalInjection)
     DWORD            timeNow        = 0;
   };
 

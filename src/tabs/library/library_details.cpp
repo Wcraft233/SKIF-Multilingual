@@ -824,9 +824,7 @@ DrawGameDetails_LaunchBar (app_record_s* pApp)
     defaultLaunchConfig = pApp->GetDefaultLaunchConfig ( );
 
   // A local install is used instead of the service (the default launch config's own, else the game's; as LaunchGame ( ) resolves it)
-  const InjectionType defaultType  = (defaultLaunchConfig != nullptr) ? defaultLaunchConfig->injection.injection.type : InjectionType::Unknown;
-  const bool          defaultLocal = (defaultType != InjectionType::Unknown) ? (defaultType                              == InjectionType::Local)
-                                                                             : (pApp->specialk.injection.injection.type == InjectionType::Local);
+  const bool defaultLocal = pApp->UsesLocalInjection (defaultLaunchConfig);
 
   // The row is laid out from both ends: Properties in the left corner, the state of Special K in the right corner
   const float fRowStartX = ImGui::GetCursorPosX ( );

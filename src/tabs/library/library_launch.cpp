@@ -118,11 +118,10 @@ LaunchGame (app_record_s* pApp)
     // Special K Image Viewer is not a game: it has nothing to do with the injection service, which is left as it is
     const bool isSKIV          = pApp->IsSKIV ( );
 
-    // The state of the launch config being launched (a local install may be next to only one of the executables), else
-    //   of the game (launch configs that were not resolved, e.g. without a valid executable)
-    const InjectionType lcType = launchConfig->injection.injection.type;
-    bool localInjection        = (lcType != InjectionType::Unknown) ? (lcType                                   == InjectionType::Local)
-                                                                    : (pApp->specialk.injection.injection.type == InjectionType::Local);
+    // A local install that the game can't load by itself (a semicolon in its path) is launched as a global one: with the
+    //   service, which loads the local DLL into the game
+    const bool localInjection  = pApp->UsesLocalInjection (launchConfig);
+    const bool localByService  = pApp->GetInstallState    (launchConfig).IsLocalDLLUnreachable ( );
     bool usingSK               = localInjection;
 
     // Special K is disabled by default for games with anti-cheat, so a game whose folder is still being scanned for the
@@ -162,6 +161,7 @@ LaunchGame (app_record_s* pApp)
     // Check if the injection service should be used
     else if (! usingSK)
     {
+      PLOG_INFO_IF (localByService) << "The path of the local DLL contains a semicolon, so Windows won't find it; using the injection service to load it: " << pApp->GetInstallState (launchConfig).dll.full_path;
       PLOG_INFO_IF (launchConfig->isDisabledForAntiCheat ( )) << "Special K is disabled by default as the game uses anti-cheat.";
 
       bool isLocalBlacklisted  = launchConfig->isBlacklisted ( ),

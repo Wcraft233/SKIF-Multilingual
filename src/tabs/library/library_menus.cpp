@@ -203,10 +203,7 @@ SKIF_Lib_GetWithoutSKState (app_record_s* pApp, app_record_s::launch_config_s* l
   if (pApp == nullptr || lc == nullptr || ! _inject.bHasServlet)
     return SKIF_Lib_WithoutSK::NoService;
 
-  const InjectionType lcType = lc->injection.injection.type;
-
-  if ((lcType != InjectionType::Unknown) ? (lcType                                   == InjectionType::Local)
-                                         : (pApp->specialk.injection.injection.type == InjectionType::Local))
+  if (pApp->UsesLocalInjection (lc))
     return SKIF_Lib_WithoutSK::LocalInjection;
 
   // The launch behaviors (Properties) can have the service used for an executable Special K is disabled for (Ignore Blacklist is set)
