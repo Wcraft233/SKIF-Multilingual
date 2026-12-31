@@ -49,6 +49,7 @@ enum ConfigStore
 {
   ConfigStore_UserLocal,
   ConfigStore_UserRoaming,
+  ConfigStore_UserCloud,
   ConfigStore_ALL
 };
 

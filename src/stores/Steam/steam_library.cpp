@@ -646,7 +646,8 @@ SKIF_Steam_GetUserConfigStore (SteamId3_t userid, ConfigStore config)
   static std::string cachedConfig[ConfigStore_ALL];
   const  wchar_t*    pathFormats [ConfigStore_ALL] = {
      LR"(%s\userdata\%i\config\localconfig.vdf)",   // ConfigStore_UserLocal
-     LR"(%s\userdata\%i\7\remote\sharedconfig.vdf)" // ConfigStore_UserRoaming... AppID 7 == Steam Client
+     LR"(%s\userdata\%i\7\remote\sharedconfig.vdf)", // ConfigStore_UserRoaming... AppID 7 == Steam Client
+     LR"(%s\userdata\%i\config\cloudstorage\cloud-storage-namespace-1.json)" // ConfigStore_UserCloud
   };
 
   if (cachedUser[config] == userid && (! cachedConfig[config].empty()))
@@ -721,7 +722,8 @@ SKIF_Steam_GetUserConfigStorePath (SteamId3_t userid, ConfigStore config)
 {
   const  wchar_t* pathFormats [ConfigStore_ALL] = {
      LR"(%s\userdata\%i\config\localconfig.vdf)",   // ConfigStore_UserLocal
-     LR"(%s\userdata\%i\7\remote\sharedconfig.vdf)" // ConfigStore_UserRoaming... AppID 7 == Steam Client
+     LR"(%s\userdata\%i\7\remote\sharedconfig.vdf)", // ConfigStore_UserRoaming... AppID 7 == Steam Client
+     LR"(%s\userdata\%i\config\cloudstorage\cloud-storage-namespace-1.json)" // ConfigStore_UserCloud
   };
 
   wchar_t wszConfig [MAX_PATH + 2] = { };
@@ -1273,6 +1275,77 @@ SKIF_Steam_PreloadUserLocalConfig (SteamId3_t userid, app_list_t *apps, std::set
   return cache.parsed;
 }
 
+// Reads the favorites and hidden games of the user, which are collections of the Steam library in its cloud storage:
+//
+//   [ [ "user-collections.favorite", { "value": "{ \"added\": [ <app IDs> ], \"removed\": [ <app IDs> ], ... }", ... } ], ... ]
+//
+// false if there is no such file (or it could not be read), true otherwise, also if the user has none
+static bool
+SKIF_Steam_ReadUserCollections (SteamId3_t userid, std::unordered_set <uint32_t>& favorites, std::unordered_set <uint32_t>& hidden)
+{
+  // The values read last, used if Steam is in the middle of writing the file. Used by the library worker and the main thread
+  static std::mutex                    last_mutex;
+  static SteamId3_t                    last_user = 0;
+  static std::unordered_set <uint32_t> last_favorites,
+                                       last_hidden;
+
+  std::scoped_lock last_lock (last_mutex);
+
+  std::ifstream file (SKIF_Steam_GetUserConfigStorePath (userid, ConfigStore_UserCloud));
+
+  if (! file.is_open ( ))
+    return false;
+
+  try
+  {
+    std::unordered_set <uint32_t> new_favorites,
+                                  new_hidden;
+
+    const nlohmann::json storage = nlohmann::json::parse (file);
+
+    for (const auto& entry : storage)
+    {
+      if (! entry.is_array ( ) || entry.size ( ) != 2 || ! entry [0].is_string ( ) || ! entry [1].is_object ( ))
+        continue;
+
+      const std::string& key = entry [0].get_ref <const std::string&> ( );
+
+      std::unordered_set <uint32_t>* list = (key == "user-collections.favorite") ? &new_favorites
+                                          : (key == "user-collections.hidden")   ? &new_hidden
+                                                                                 : nullptr;
+
+      if (list == nullptr || entry [1].value ("is_deleted", false) || ! entry [1].contains ("value"))
+        continue;
+
+      const nlohmann::json collection = nlohmann::json::parse (entry [1].at ("value").get_ref <const std::string&> ( ));
+
+      if (collection.contains ("added"))
+        for (const auto& appid : collection.at ("added"))
+          list->emplace (static_cast <uint32_t> (appid.get <int64_t> ( )));
+
+      if (collection.contains ("removed"))
+        for (const auto& appid : collection.at ("removed"))
+          list->erase   (static_cast <uint32_t> (appid.get <int64_t> ( )));
+    }
+
+    last_user      = userid;
+    last_favorites = std::move (new_favorites);
+    last_hidden    = std::move (new_hidden);
+  }
+  catch (const std::exception& e)
+  {
+    PLOG_ERROR << "Could not read the favorites and hidden games from Steam's cloud storage: " << e.what ( );
+
+    if (last_user != userid)
+      return false;
+  }
+
+  favorites = last_favorites;
+  hidden    = last_hidden;
+
+  return true;
+}
+
 bool
 SKIF_Steam_PreloadUserSharedConfig (SteamId3_t userid, app_list_t *apps)
 {
@@ -1295,6 +1368,24 @@ SKIF_Steam_PreloadUserSharedConfig (SteamId3_t userid, app_list_t *apps)
 
   PLOG_INFO << "Preloading Steam user roaming config...";
 
+  std::unordered_set <uint32_t> favorites,
+                                hidden;
+
+  if (SKIF_Steam_ReadUserCollections (userid, favorites, hidden))
+  {
+    for (auto& app : *apps)
+    {
+      if (app.second->store != app_record_s::Store::Steam)
+        continue;
+
+      AsSteamRecord (app)->steam.shared.favorite = static_cast <int> (favorites.count (app.second->id));
+      AsSteamRecord (app)->steam.shared.hidden   = static_cast <int> (hidden.count    (app.second->id));
+    }
+
+    return true;
+  }
+
+  // Older versions of the Steam client kept them in sharedconfig.vdf (newer ones leave that file behind without them)
   // Implementation using the ValveFileVDF project
   std::ifstream file (SKIF_Steam_GetUserConfigStorePath (userid, ConfigStore_UserRoaming));
 
